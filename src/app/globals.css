@@ -1,35 +1,23 @@
 @import "tailwindcss";
 
 /*
- * Colour system
- * - Light/dark (the visitor's OS setting) controls LIGHTNESS.
- * - Time of day (data-time on <html>) controls HUE and CHROMA.
- * OKLCH keeps those two independent, so every phase stays readable in both modes.
+ * Interface colours: lightness from light/dark mode, tint (--hue/--chroma) from time of day.
+ * Scene colours (sky + text on it): time of day only, so the night sky stays dark in light mode.
  */
-
 :root {
   color-scheme: light dark;
 
-  /* Light mode lightness */
   --l-bg: 0.985;
   --l-fg: 0.21;
   --l-muted: 0.48;
   --l-accent: 0.5;
-  --l-sky-a: 0.88;
-  --l-sky-b: 0.97;
-
-  /* Time of day: "day" is the default before the script runs (or with JS off) */
-  --hue: 235;
-  --chroma: 0.14;
-  --sky-a-h: 230;
-  --sky-b-h: 210;
+  --l-border: 0.9;
 
   --background: oklch(var(--l-bg) 0.008 var(--hue));
   --foreground: oklch(var(--l-fg) 0.02 var(--hue));
   --muted: oklch(var(--l-muted) 0.03 var(--hue));
   --accent: oklch(var(--l-accent) var(--chroma) var(--hue));
-  --sky-a: oklch(var(--l-sky-a) calc(var(--chroma) * 0.6) var(--sky-a-h));
-  --sky-b: oklch(var(--l-sky-b) calc(var(--chroma) * 0.4) var(--sky-b-h));
+  --border: oklch(var(--l-border) 0.015 var(--hue));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -38,37 +26,50 @@
     --l-fg: 0.95;
     --l-muted: 0.72;
     --l-accent: 0.78;
-    --l-sky-a: 0.3;
-    --l-sky-b: 0.18;
+    --l-border: 0.28;
   }
+}
+
+/* Bare :root makes "day" the fallback if data-time is missing. */
+:root,
+:root[data-time="day"] {
+  --hue: 235;
+  --chroma: 0.14;
+  --sky-a: oklch(0.8 0.1 235);
+  --sky-b: oklch(0.94 0.04 220);
+  --scene-fg: oklch(0.22 0.03 250);
+  --scene-muted: oklch(0.38 0.03 250);
+  --scene-accent: oklch(0.45 0.14 250);
 }
 
 :root[data-time="dawn"] {
   --hue: 25;
   --chroma: 0.13;
-  --sky-a-h: 300;
-  --sky-b-h: 40;
-}
-
-:root[data-time="day"] {
-  --hue: 235;
-  --chroma: 0.14;
-  --sky-a-h: 230;
-  --sky-b-h: 210;
+  --sky-a: oklch(0.72 0.1 320);
+  --sky-b: oklch(0.9 0.08 50);
+  --scene-fg: oklch(0.24 0.04 330);
+  --scene-muted: oklch(0.38 0.04 330);
+  --scene-accent: oklch(0.48 0.15 30);
 }
 
 :root[data-time="dusk"] {
   --hue: 50;
   --chroma: 0.16;
-  --sky-a-h: 310;
-  --sky-b-h: 45;
+  --sky-a: oklch(0.36 0.12 300);
+  --sky-b: oklch(0.52 0.15 40);
+  --scene-fg: oklch(0.97 0.01 60);
+  --scene-muted: oklch(0.88 0.03 60);
+  --scene-accent: oklch(0.88 0.12 75);
 }
 
 :root[data-time="night"] {
   --hue: 275;
   --chroma: 0.12;
-  --sky-a-h: 270;
-  --sky-b-h: 255;
+  --sky-a: oklch(0.16 0.05 275);
+  --sky-b: oklch(0.28 0.07 265);
+  --scene-fg: oklch(0.96 0.01 270);
+  --scene-muted: oklch(0.8 0.03 270);
+  --scene-accent: oklch(0.82 0.1 230);
 }
 
 @theme inline {
@@ -76,8 +77,14 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-border: var(--border);
+
   --color-sky-a: var(--sky-a);
   --color-sky-b: var(--sky-b);
+  --color-scene-fg: var(--scene-fg);
+  --color-scene-muted: var(--scene-muted);
+  --color-scene-accent: var(--scene-accent);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
