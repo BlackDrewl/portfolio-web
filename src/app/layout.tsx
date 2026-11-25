@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SiteHeader } from "@/components/SiteHeader";
 import { TimeOfDay } from "@/components/TimeOfDay";
 import { applyTimeOfDay } from "@/lib/time-of-day";
 import "./globals.css";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <TimeOfDay />
         </Suspense>
+        <SiteHeader />
         {children}
       </body>
     </html>
