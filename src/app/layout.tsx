@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteSidebar } from "@/components/SiteSidebar";
 import { TimeOfDay } from "@/components/TimeOfDay";
 import { applyTimeOfDay } from "@/lib/time-of-day";
 import "./globals.css";
@@ -37,13 +37,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: `(${applyTimeOfDay.toString()})()` }} />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col md:flex-row">
         {/* useSearchParams needs a Suspense boundary so the rest of the page stays prerendered */}
         <Suspense fallback={null}>
           <TimeOfDay />
         </Suspense>
-        <SiteHeader />
-        {children}
+        <SiteSidebar />
+        <div className="flex min-w-0 flex-1 flex-col">{children}</div>
       </body>
     </html>
   );

@@ -10,7 +10,7 @@ const links = [
   { href: "/contact", label: "Contact me" },
 ] as const;
 
-const base = "rounded-full px-3 py-1.5 text-sm transition-colors";
+const base = "rounded-full px-3 py-1.5 text-sm transition-colors md:rounded-lg md:py-2";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -24,7 +24,7 @@ function Links({ pathname }: { pathname: string | null }) {
         key={href}
         href={href}
         aria-current={active ? "page" : undefined}
-        className={`${base} ${active ? "text-foreground" : "text-muted hover:text-foreground"}`}
+        className={`${base} ${active ? "bg-border/60 text-foreground" : "text-muted hover:text-foreground"}`}
       >
         {label}
       </Link>
