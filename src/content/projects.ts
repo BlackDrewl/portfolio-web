@@ -1,0 +1,84 @@
+export type ProjectStatus = "current" | "live" | "soon";
+
+export type Project = {
+  slug: string;
+  name: string;
+  role: string;
+  period: string;
+  status: ProjectStatus;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  url?: string;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "accion",
+    name: "Accion Microfinance Bank",
+    role: "Industrial trainee",
+    period: "Jun 2026 – present",
+    status: "current",
+    summary: "Internal tools for the bank's staff. No public links: these run inside the bank.",
+    highlights: [
+      "A digital growth platform where supervisors set targets for Digital Growth Officers and officers track progress against them, used by a team of 10+.",
+      "The frontend and API integration for a credit check platform that lets staff query credit bureau APIs to review a customer's credit history.",
+      "Mock Java backend services, REST endpoints and PostgreSQL / SQL Server databases to unblock frontend work and testing.",
+    ],
+    stack: ["Next.js", "TypeScript", "Java", "PostgreSQL", "SQL Server"],
+  },
+  {
+    slug: "rhema-chapel",
+    name: "Rhema Chapel Lekki",
+    role: "Freelance",
+    period: "Oct 2026 – present",
+    status: "live",
+    summary: "The church's website: sermons, events, ministries, media and online giving.",
+    highlights: [
+      "All content lives in JSON files, so the church can update text, events and links without touching components.",
+      "Events calendar where past events hide themselves, plus a \"This week\" view with a \"Next up\" badge.",
+      "Birthday celebrants with photo uploads, moderated through Supabase before they appear.",
+    ],
+    stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "Supabase", "Netlify"],
+    url: "https://rciclekki.netlify.app",
+  },
+  {
+    slug: "tt-music-academy",
+    name: "T&T Music Academy",
+    role: "Freelance",
+    period: "Feb 2025",
+    status: "live",
+    summary: "A multi-page site for a Lagos music academy: classes, a resource shop and a page for its Zgold children's ministry.",
+    highlights: [
+      "Shop catalogue rendered from data, with live filtering by category, instrument and difficulty.",
+      "Cart with quantities and removal, persisted in localStorage, and a validated checkout flow.",
+      "No framework and no build step: plain HTML, CSS and JavaScript, responsive down to phones.",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Netlify Functions"],
+    url: "https://tandtmusicacademy.netlify.app",
+  },
+  {
+    slug: "design-synergies",
+    name: "Design Synergies",
+    role: "Full-stack intern",
+    period: "Jan – Mar 2025",
+    status: "live",
+    summary: "The company's website, on its own domain, built during my internship alongside three other client sites.",
+    highlights: [
+      "Home, about, portfolio and contact pages.",
+      "During the same internship: a Paystack integration with Java backend services, tested end to end.",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Java", "Paystack"],
+    url: "https://designsynergies.tech",
+  },
+  {
+    slug: "compiler",
+    name: "Something from scratch",
+    role: "Personal project",
+    period: "In progress",
+    status: "soon",
+    summary: "A compiler, written from the ground up. More soon.",
+    highlights: [],
+    stack: ["C"],
+  },
+];
