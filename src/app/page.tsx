@@ -1,6 +1,6 @@
 import Link from "next/link";
-
-const phases = ["dawn", "day", "dusk", "night"] as const;
+import { Suspense } from "react";
+import { TimePicker } from "@/components/TimePicker";
 
 // Scene colours only: text here follows the sky (time of day), not light/dark mode.
 export default function Home() {
@@ -26,18 +26,11 @@ export default function Home() {
           house goes here
         </div>
 
-        {/* Temporary: preview each scene palette */}
-        <nav className="mt-6 flex flex-wrap gap-4 font-mono text-sm" aria-label="Preview time of day">
-          <span className="text-scene-muted">preview:</span>
-          {phases.map((phase) => (
-            <Link key={phase} href={`/?time=${phase}`} className="text-scene-accent underline underline-offset-4">
-              {phase}
-            </Link>
-          ))}
-          <Link href="/" className="text-scene-accent underline underline-offset-4">
-            live
-          </Link>
-        </nav>
+        <div className="mt-6">
+          <Suspense fallback={null}>
+            <TimePicker />
+          </Suspense>
+        </div>
       </section>
     </main>
   );
