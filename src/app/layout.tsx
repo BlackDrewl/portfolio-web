@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteSidebar } from "@/components/SiteSidebar";
 import { TimeOfDay } from "@/components/TimeOfDay";
+import { applySidebarState } from "@/lib/sidebar";
 import { applyTimeOfDay } from "@/lib/time-of-day";
 import "./globals.css";
 
@@ -35,7 +36,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `(${applyTimeOfDay.toString()})()` }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(${applyTimeOfDay.toString()})();(${applySidebarState.toString()})()`,
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col md:flex-row">
         {/* useSearchParams needs a Suspense boundary so the rest of the page stays prerendered */}

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant sidebar-closed (&:where([data-sidebar="closed"], [data-sidebar="closed"] *));
+
 /*
  * Interface colours: lightness from light/dark mode, tint (--hue/--chroma) from time of day.
  * Scene colours (sky + text on it): time of day only, so the night sky stays dark in light mode.
