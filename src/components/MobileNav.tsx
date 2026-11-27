@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useRef } from "react";
-import { NavLinks, NavLinksFallback } from "@/components/NavLinks";
+import { useRef } from "react";
+import { NavLinks } from "@/components/NavLinks";
 
 // showModal() gives focus trapping, Esc to close and an inert page behind it for free.
 export function MobileNav() {
@@ -47,9 +47,7 @@ export function MobileNav() {
           </div>
 
           <nav aria-label="Main" className="flex flex-col gap-1">
-            <Suspense fallback={<NavLinksFallback />}>
-              <NavLinks onNavigate={close} />
-            </Suspense>
+            <NavLinks onNavigate={close} />
           </nav>
         </div>
       </dialog>

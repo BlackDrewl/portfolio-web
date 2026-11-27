@@ -1,45 +1,68 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact me" },
+const sections = [
+  { id: "home", label: "Home" },
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact me" },
 ] as const;
+
+type SectionId = (typeof sections)[number]["id"];
 
 const base = "rounded-lg px-3 py-2 text-sm transition-colors";
 
-type LinksProps = { pathname: string | null; onNavigate?: () => void };
+// Current = the last section whose top has passed 40% down the screen.
+// The bottom-of-page check covers Contact, which is too short to ever reach that line.
+function useActiveSection(): SectionId {
+  const [active, setActive] = useState<SectionId>("home");
 
-function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-}
+  useEffect(() => {
+    let frame = 0;
 
-function Links({ pathname, onNavigate }: LinksProps) {
-  return links.map(({ href, label }) => {
-    const active = pathname !== null && isActive(pathname, href);
-    return (
-      <Link
-        key={href}
-        href={href}
-        onClick={onNavigate}
-        aria-current={active ? "page" : undefined}
-        className={`${base} ${active ? "bg-border/60 text-foreground" : "text-muted hover:text-foreground"}`}
-      >
-        {label}
-      </Link>
-    );
-  });
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current: SectionId = "home";
+      for (const { id } of sections) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= line) current = id;
+      }
+      setActive(atBottom ? sections[sections.length - 1].id : current);
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  return active;
 }
 
 export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  return <Links pathname={usePathname()} onNavigate={onNavigate} />;
-}
+  const active = useActiveSection();
 
-// Separate export rather than NavLinks.Static: properties on a client component don't cross to the server.
-export function NavLinksFallback() {
-  return <Links pathname={null} />;
+  return sections.map(({ id, label }) => (
+    <Link
+      key={id}
+      href={`/#${id}`}
+      onClick={onNavigate}
+      aria-current={active === id ? "location" : undefined}
+      className={`${base} ${active === id ? "bg-border/60 text-foreground" : "text-muted hover:text-foreground"}`}
+    >
+      {label}
+    </Link>
+  ));
 }

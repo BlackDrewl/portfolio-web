@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { MobileNav } from "@/components/MobileNav";
-import { NavLinks, NavLinksFallback } from "@/components/NavLinks";
+import { NavLinks } from "@/components/NavLinks";
 import { SidebarToggle } from "@/components/SidebarToggle";
 
 // Left sidebar from md up (collapsible to a rail); on phones a slim bar whose menu opens a drawer.
@@ -15,17 +14,14 @@ export function SiteSidebar() {
         <MobileNav />
 
         <div className="flex items-center md:justify-between">
-          <Link href="/" className="font-mono text-sm font-medium tracking-tight md:px-3 md:sidebar-closed:hidden">
+          <Link href="/#home" className="font-mono text-sm font-medium tracking-tight md:px-3 md:sidebar-closed:hidden">
             dahunsi<span className="text-accent">.</span>
           </Link>
           <SidebarToggle />
         </div>
 
         <nav aria-label="Main" className="hidden md:flex md:flex-col md:gap-1 md:sidebar-closed:hidden">
-          {/* usePathname suspends under Cache Components on unknown dynamic params; keeps the sidebar prerendered */}
-          <Suspense fallback={<NavLinksFallback />}>
-            <NavLinks />
-          </Suspense>
+          <NavLinks />
         </nav>
 
         <a
