@@ -1,33 +1,22 @@
-import type { Metadata } from "next";
 import { projects, type Project, type ProjectStatus } from "@/content/projects";
+import { Section } from "@/components/sections/Section";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Selected projects: internal banking tools, client websites and what's coming next.",
-};
-
-const sections: { status: ProjectStatus; title: string }[] = [
+const groups: { status: ProjectStatus; title: string }[] = [
   { status: "current", title: "Now" },
   { status: "live", title: "Shipped" },
   { status: "soon", title: "Coming soon" },
 ];
 
-export default function WorkPage() {
+export function WorkSection() {
   return (
-    <main className="flex flex-1 flex-col gap-14 px-4 py-12 sm:px-6">
-      <header className="flex max-w-2xl flex-col gap-3">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Work</h1>
-        <p className="text-lg text-muted">
-          Banking tools I&apos;m building now, sites I&apos;ve shipped for real clients, and something I&apos;m
-          building from scratch.
-        </p>
-      </header>
-
-      {sections.map(({ status, title }) => (
-        <section key={status} aria-labelledby={`work-${status}`} className="flex flex-col gap-4">
-          <h2 id={`work-${status}`} className="font-mono text-sm text-accent">
-            {title}
-          </h2>
+    <Section
+      id="work"
+      title="Work"
+      intro="Banking tools I'm building now, sites I've shipped for real clients, and something I'm building from scratch."
+    >
+      {groups.map(({ status, title }) => (
+        <div key={status} className="flex flex-col gap-4">
+          <h3 className="font-mono text-sm text-accent">{title}</h3>
           <ul className="flex flex-col divide-y divide-border border-y border-border">
             {projects
               .filter((p) => p.status === status)
@@ -35,9 +24,9 @@ export default function WorkPage() {
                 <ProjectRow key={project.slug} project={project} />
               ))}
           </ul>
-        </section>
+        </div>
       ))}
-    </main>
+    </Section>
   );
 }
 
@@ -47,7 +36,7 @@ function ProjectRow({ project }: { project: Project }) {
   return (
     <li className="grid gap-4 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
       <div className="flex flex-col gap-1">
-        <h3 className="text-2xl font-semibold tracking-tight">{name}</h3>
+        <h4 className="text-2xl font-semibold tracking-tight">{name}</h4>
         <p className="text-sm text-muted">
           {role} · {period}
         </p>
