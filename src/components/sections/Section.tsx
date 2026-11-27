@@ -19,7 +19,7 @@ export function Section({ id, title, intro, children }: SectionProps) {
         <h2 id={`${id}-title`} className="text-4xl font-semibold tracking-tight sm:text-5xl">
           {title}
         </h2>
-        {intro && <p className="text-lg text-muted">{intro}</p>}
+        {intro && <p className="text-lg text-balance text-muted">{intro}</p>}
       </header>
       {children}
     </section>
