@@ -18,7 +18,7 @@ export default function Home() {
           <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Welcome to my home.</h1>
           <p className="max-w-xl text-lg text-scene-muted">
             I&apos;m Dahunsi Oluwadabira, a full-stack developer. Look around, or scroll down to{" "}
-            <a href="#work" className="underline underline-offset-4">
+            <a href="#work" className="font-semibold text-scene-fg underline decoration-scene-accent decoration-2 underline-offset-4">
               my work
             </a>
             .
