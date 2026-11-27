@@ -87,7 +87,7 @@
   --color-scene-muted: var(--scene-muted);
   --color-scene-accent: var(--scene-accent);
 
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-jakarta);
   --font-mono: var(--font-geist-mono);
 }
 
