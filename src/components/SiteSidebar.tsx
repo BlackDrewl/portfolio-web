@@ -8,7 +8,7 @@ export function SiteSidebar() {
   return (
     <aside
       id="site-sidebar"
-      className="sticky top-0 z-10 border-b border-border bg-background/85 backdrop-blur md:h-dvh md:w-56 md:shrink-0 md:border-r md:border-b-0 md:transition-[width] md:duration-200 md:sidebar-closed:w-14 motion-reduce:transition-none"
+      className="sticky top-0 z-10 border-b border-border bg-background/85 backdrop-blur md:h-dvh md:w-48 md:shrink-0 md:border-r md:border-b-0 md:transition-[width] md:duration-200 md:sidebar-closed:w-14 motion-reduce:transition-none"
     >
       <div className="flex h-12 items-center gap-2 px-4 md:h-full md:flex-col md:items-stretch md:gap-8 md:py-6 md:sidebar-closed:items-center md:sidebar-closed:px-2">
         <MobileNav />
