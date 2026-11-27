@@ -15,7 +15,7 @@ export default function Home() {
       >
         <div className="flex flex-col gap-3">
           <p className="font-mono text-sm text-scene-accent">Lagos, Nigeria</p>
-          <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl">Welcome to my home.</h1>
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Welcome to my home.</h1>
           <p className="max-w-xl text-lg text-scene-muted">
             I&apos;m Dahunsi Oluwadabira, a full-stack developer. Look around, or scroll down to{" "}
             <a href="#work" className="underline underline-offset-4">
