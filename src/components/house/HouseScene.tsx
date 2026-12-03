@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerspectiveCamera } from "three";
 import { HouseShell } from "./HouseShell";
+import { Rooms } from "./Rooms";
 import { HOUSE, HOUSE_HEIGHT } from "./layout";
 
 // What must stay in view, in scene units: the house plus a little air. The yard may run off the edges.
@@ -39,6 +40,7 @@ export function HouseScene() {
       {/* Centred on the house's middle height, so the camera can simply look at the origin. */}
       <group position={[0, -HOUSE_HEIGHT / 2 + HOUSE.slab, 0]}>
         <HouseShell />
+        <Rooms />
       </group>
     </Canvas>
   );
