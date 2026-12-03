@@ -1,0 +1,27 @@
+"use client";
+
+import { Block, Cylinder } from "../Block";
+import { HOUSE, type Room } from "../layout";
+
+const { colours } = HOUSE;
+
+/** A toy car, nose to the open front. */
+export function Garage({ room }: { room: Room }) {
+  const wheels = [-1, 1].flatMap((side) => [-1, 1].map((end) => [side * 0.38, end * 0.45] as const));
+  return (
+    <group position={[room.x, room.floor, room.z]}>
+      <Block size={[0.75, 0.32, 1.35]} position={[0, 0.29, 0.1]} color={colours.blue} />
+      <Block size={[0.66, 0.26, 0.7]} position={[0, 0.58, 0]} color={colours.blue} />
+      {wheels.map(([x, z]) => (
+        <Cylinder
+          key={`${x} ${z}`}
+          radius={0.13}
+          height={0.1}
+          position={[x, 0.13, z + 0.1]}
+          rotation={[0, 0, Math.PI / 2]}
+          color={colours.dark}
+        />
+      ))}
+    </group>
+  );
+}
