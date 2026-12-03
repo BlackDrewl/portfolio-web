@@ -1,12 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { HouseLoading } from "./HouseLoading";
 
 // ssr: false keeps three.js off the server (it needs a browser) and out of the first page load:
 // the scene downloads separately once the page is showing. Next only allows this in a Client Component.
 const HouseScene = dynamic(() => import("./HouseScene").then((m) => m.HouseScene), {
   ssr: false,
-  loading: () => null,
+  loading: HouseLoading,
 });
 
 export function House() {
