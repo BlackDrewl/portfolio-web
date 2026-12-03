@@ -84,8 +84,7 @@ export const projects: Project[] = [
       "Solve plays your moves back in reverse, and 133 unit tests cover the cube model and input.",
     ],
     stack: ["TypeScript", "Three.js", "Vite", "Vitest"],
-    // Local dev server until the cube is hosted.
-    url: "http://localhost:5173",
+    url: "https://blackdrewl-cube.netlify.app",
   },
   {
     slug: "compiler",
