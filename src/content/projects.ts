@@ -76,7 +76,7 @@ export const projects: Project[] = [
     name: "Cube",
     role: "Personal project",
     period: "2026",
-    status: "soon",
+    status: "live",
     summary: "A 3D twisty cube in the browser that you can turn with the keyboard, the mouse or your fingers.",
     highlights: [
       "Drag any layer, middle slices included, to turn it, and drag the background to tumble the whole cube freely through 360°.",
