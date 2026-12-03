@@ -17,7 +17,7 @@ export const projects: Project[] = [
     slug: "accion",
     name: "Accion Microfinance Bank",
     role: "Industrial trainee",
-    period: "Jun 2026 – Feb 2027",
+    period: "Jun 2026 – Jan 2027",
     status: "current",
     summary: "Internal tools for the bank's staff. No public links: these run inside the bank.",
     highlights: [
