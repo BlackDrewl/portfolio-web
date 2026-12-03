@@ -17,13 +17,25 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const TITLE = "Dahunsi Oluwadabira — Full-Stack Developer";
+const DESCRIPTION =
+  "Full-stack developer in Lagos building reliable web products with React, Next.js, TypeScript, Node.js and Java.";
+
 export const metadata: Metadata = {
+  // Shared links need full URLs for the preview image; relative ones are built on this.
+  metadataBase: new URL("https://oluwadabira-portfolio.vercel.app"),
   title: {
-    default: "Dahunsi Oluwadabira — Full-Stack Developer",
+    default: TITLE,
     template: "%s · Dahunsi Oluwadabira",
   },
-  description:
-    "Full-stack developer in Lagos building reliable web products with React, Next.js, TypeScript, Node.js and Java.",
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "Dahunsi Oluwadabira",
+    url: "/",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
