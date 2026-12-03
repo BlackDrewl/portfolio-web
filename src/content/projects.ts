@@ -72,6 +72,22 @@ export const projects: Project[] = [
     url: "https://designsynergies.tech",
   },
   {
+    slug: "cube",
+    name: "Cube",
+    role: "Personal project",
+    period: "2026",
+    status: "soon",
+    summary: "A 3D twisty cube in the browser that you can turn with the keyboard, the mouse or your fingers.",
+    highlights: [
+      "Drag any layer, middle slices included, to turn it, and drag the background to tumble the whole cube freely through 360°.",
+      "Standard cube notation on the keyboard, and on phones a switchable on-screen key pad and pinch to zoom.",
+      "Solve plays your moves back in reverse, and 133 unit tests cover the cube model and input.",
+    ],
+    stack: ["TypeScript", "Three.js", "Vite", "Vitest"],
+    // Local dev server until the cube is hosted.
+    url: "http://localhost:5173",
+  },
+  {
     slug: "compiler",
     name: "Something from scratch",
     role: "Personal project",
