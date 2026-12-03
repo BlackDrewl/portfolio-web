@@ -2,6 +2,7 @@
 
 import { Block, Cylinder } from "../Block";
 import { HOUSE, type Room } from "../layout";
+import { Window } from "../Window";
 
 const { colours } = HOUSE;
 
@@ -10,6 +11,7 @@ export function Garage({ room }: { room: Room }) {
   const wheels = [-1, 1].flatMap((side) => [-1, 1].map((end) => [side * 0.38, end * 0.45] as const));
   return (
     <group position={[room.x, room.floor, room.z]}>
+      <Window x={0} back={-room.depth / 2} />
       <Block size={[0.75, 0.32, 1.35]} position={[0, 0.29, 0.1]} color={colours.blue} />
       <Block size={[0.66, 0.26, 0.7]} position={[0, 0.58, 0]} color={colours.blue} />
       {wheels.map(([x, z]) => (

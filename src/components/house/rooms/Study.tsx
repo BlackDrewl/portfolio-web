@@ -2,6 +2,7 @@
 
 import { Block } from "../Block";
 import { HOUSE, type Room } from "../layout";
+import { Window } from "../Window";
 
 const { colours } = HOUSE;
 
@@ -10,10 +11,13 @@ const BOOKS = [colours.blue, colours.blanket, colours.mailbox, colours.lampshade
 /** Desk with a monitor and a chair, and a bookshelf in the corner. */
 export function Study({ room }: { room: Room }) {
   const back = -room.depth / 2;
+  const left = -room.width / 2;
   const right = room.width / 2;
   const deskZ = back + 0.32;
   return (
     <group position={[room.x, room.floor, room.z]}>
+      {/* Left of the desk: the monitor and bookshelf fill the wall elsewhere. */}
+      <Window x={left + 0.35} back={back} width={0.45} />
       <Block size={[1.2, 0.05, 0.55]} position={[-0.2, 0.72, deskZ]} color={colours.wood} />
       {[-1, 1].flatMap((side) =>
         [-1, 1].map((end) => (

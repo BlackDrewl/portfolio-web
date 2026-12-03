@@ -2,6 +2,7 @@
 
 import { Block, Cylinder } from "../Block";
 import { HOUSE, type Room } from "../layout";
+import { Window } from "../Window";
 
 const { colours } = HOUSE;
 
@@ -19,6 +20,7 @@ export function Kitchen({ room }: { room: Room }) {
 
       <Block size={[0.95, 0.55, 0.45]} position={[right - 0.55, 0.275, back + 0.25]} color={colours.wood} />
       <Block size={[1, 0.04, 0.5]} position={[right - 0.55, 0.57, back + 0.27]} color={colours.white} />
+      <Window x={right - 0.55} back={back} />
 
       <group name="cup">
         <Cylinder radius={0.06} height={0.12} position={[right - 0.4, 0.65, back + 0.32]} color={colours.flag} />
