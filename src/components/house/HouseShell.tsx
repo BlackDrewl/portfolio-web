@@ -2,18 +2,8 @@
 
 import { useMemo } from "react";
 import { Shape } from "three";
+import { Block } from "./Block";
 import { HOUSE } from "./layout";
-
-type Vec3 = [number, number, number];
-
-function Block({ size, position, color }: { size: Vec3; position: Vec3; color: string }) {
-  return (
-    <mesh position={position}>
-      <boxGeometry args={size} />
-      <meshStandardMaterial color={color} roughness={0.8} />
-    </mesh>
-  );
-}
 
 /** The roof as one solid triangular block running the width of the house. */
 function Roof({ base }: { base: number }) {
