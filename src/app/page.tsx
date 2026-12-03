@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { House } from "@/components/house/House";
 import { TimePicker } from "@/components/TimePicker";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -25,12 +26,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div
-          aria-hidden
-          className="mt-8 flex flex-1 items-center justify-center rounded-3xl border border-dashed border-scene-muted/40 font-mono text-sm text-scene-muted"
-        >
-          house goes here
-        </div>
+        <House />
 
         <div className="mt-6">
           <Suspense fallback={null}>
