@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerspectiveCamera } from "three";
 import { HouseShell } from "./HouseShell";
+import { Lighting } from "./Lighting";
 import { Rooms } from "./Rooms";
 import { HOUSE, HOUSE_HEIGHT } from "./layout";
 
@@ -35,8 +36,7 @@ export function HouseScene() {
     // Capped at 2x: past that, extra pixels cost GPU time without looking any sharper.
     <Canvas dpr={[1, 2]} camera={{ fov: 35 }}>
       <FitCamera />
-      <ambientLight intensity={0.9} />
-      <directionalLight position={[3, 6, 5]} intensity={1.6} />
+      <Lighting />
       {/* Centred on the house's middle height, so the camera can simply look at the origin. */}
       <group position={[0, -HOUSE_HEIGHT / 2 + HOUSE.slab, 0]}>
         <HouseShell />
