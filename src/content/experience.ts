@@ -15,7 +15,7 @@ export const roles: Role[] = [
     title: "Industrial trainee",
     org: "Accion Microfinance Bank",
     period: "Jun 2026 – Feb 2027",
-    line: "Internal Next.js tools for the bank's staff: a digital growth platform and a credit check platform.",
+    line: "Internal Next.js tools for the bank's staff: a digital growth platform used by a team of 10+, and a credit check platform.",
   },
   {
     title: "Web developer",
