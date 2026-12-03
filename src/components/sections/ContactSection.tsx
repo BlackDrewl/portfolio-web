@@ -10,7 +10,7 @@ export function ContactSection() {
     <Section
       id="contact"
       title="Contact me"
-      intro="Open to full-time roles, internships and freelance work. Based in Lagos, Nigeria (WAT, UTC+1)."
+      intro="Open to full-time, contract and remote roles. Available to start immediately. Based in Lagos, Nigeria (WAT, UTC+1)."
     >
       <ul className="flex flex-col divide-y divide-border border-y border-border">
         {channels.map(({ label, value, href }) => (
