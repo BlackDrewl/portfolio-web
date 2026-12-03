@@ -1,42 +1,31 @@
 "use client";
 
-import { useMemo } from "react";
-import { Shape } from "three";
 import { Block } from "./Block";
 import { HOUSE } from "./layout";
 
-/** The roof as one solid triangular block running the width of the house. */
-function Roof({ base }: { base: number }) {
-  const { width, depth, roof, colours } = HOUSE;
-  const half = depth / 2 + roof.overhang;
+// Openings stop below the top of the wall, leaving a lintel across.
+const OPENING_HEIGHT = { garage: 0.8, door: 0.9 };
 
-  // A triangle in the house's depth (across) and height (up), stretched sideways below.
-  const shape = useMemo(() => {
-    const triangle = new Shape();
-    triangle.moveTo(-half, 0);
-    triangle.lineTo(half, 0);
-    triangle.lineTo(0, roof.rise);
-    triangle.closePath();
-    return triangle;
-  }, [half, roof.rise]);
-
-  const length = width + 2 * roof.overhang;
-  return (
-    // Extrusion runs along its own z; a quarter turn about y points it along the house's width.
-    <mesh position={[-length / 2, base, 0]} rotation={[0, Math.PI / 2, 0]}>
-      <extrudeGeometry args={[shape, { depth: length, bevelEnabled: false }]} />
-      <meshStandardMaterial color={colours.roof} roughness={0.7} />
-    </mesh>
-  );
+/** The stretches of wall between openings, as [from, to] along x. */
+function solidSpans(from: number, to: number, gaps: { x: number; width: number }[]): [number, number][] {
+  const spans: [number, number][] = [];
+  let at = from;
+  for (const gap of [...gaps].sort((a, b) => a.x - b.x)) {
+    spans.push([at, gap.x - gap.width / 2]);
+    at = gap.x + gap.width / 2;
+  }
+  spans.push([at, to]);
+  return spans;
 }
 
-/** Floors, outer walls, inside walls and roof. The front stays open so the rooms can be seen. */
+/** Yard, floor, walls on every side and the inside walls. No roof, so the rooms can be seen from above. */
 export function HouseShell() {
-  const { width, depth, storey, wall, slab, partitions, yard, colours } = HOUSE;
-  const wallHeight = 2 * storey + slab;
-  const insideDepth = depth - wall;
-  // Inside things sit in front of the back wall, centred in the depth that's left.
-  const insideZ = wall / 2;
+  const { width, depth, wallHeight, wall, slab, divider, partitions, openings, yard, colours } = HOUSE;
+  const half = { x: width / 2, z: depth / 2 };
+  const frontZ = half.z - wall / 2;
+  const backRow = { from: -half.z + wall, to: divider - wall / 2 };
+  const frontRow = { from: divider + wall / 2, to: half.z - wall };
+  const pathLength = yard.front;
 
   return (
     <group>
@@ -45,33 +34,61 @@ export function HouseShell() {
         position={[0, -slab - yard.thickness / 2, (yard.front - yard.margin) / 2]}
         color={colours.yard}
       />
+      <Block
+        size={[openings.door.width, 0.01, pathLength]}
+        position={[openings.door.x, -slab + 0.005, half.z + pathLength / 2]}
+        color={colours.path}
+      />
       <Block size={[width, slab, depth]} position={[0, -slab / 2, 0]} color={colours.floor} />
 
-      <Block size={[width, wallHeight, wall]} position={[0, wallHeight / 2, -depth / 2 + wall / 2]} color={colours.wall} />
+      <Block size={[width, wallHeight, wall]} position={[0, wallHeight / 2, -half.z + wall / 2]} color={colours.wall} />
       {[-1, 1].map((side) => (
         <Block
           key={side}
           size={[wall, wallHeight, depth]}
-          position={[side * (width / 2 - wall / 2), wallHeight / 2, 0]}
+          position={[side * (half.x - wall / 2), wallHeight / 2, 0]}
           color={colours.wall}
         />
       ))}
 
-      <Block size={[width - 2 * wall, slab, insideDepth]} position={[0, storey + slab / 2, insideZ]} color={colours.floor} />
-
-      {partitions.ground.map((x) => (
-        <Block key={`ground ${x}`} size={[wall, storey, insideDepth]} position={[x, storey / 2, insideZ]} color={colours.wall} />
-      ))}
-      {partitions.upper.map((x) => (
+      {solidSpans(-half.x, half.x, [openings.garage, openings.door]).map(([from, to]) => (
         <Block
-          key={`upper ${x}`}
-          size={[wall, storey, insideDepth]}
-          position={[x, storey + slab + storey / 2, insideZ]}
+          key={from}
+          size={[to - from, wallHeight, wall]}
+          position={[(from + to) / 2, wallHeight / 2, frontZ]}
           color={colours.wall}
         />
       ))}
+      {(["garage", "door"] as const).map((name) => {
+        const { x, width: gap } = openings[name];
+        const lintel = wallHeight - OPENING_HEIGHT[name];
+        return (
+          <Block
+            key={name}
+            size={[gap, lintel, wall]}
+            position={[x, wallHeight - lintel / 2, frontZ]}
+            color={colours.wall}
+          />
+        );
+      })}
 
-      <Roof base={wallHeight} />
+      <Block size={[width - 2 * wall, wallHeight, wall]} position={[0, wallHeight / 2, divider]} color={colours.wall} />
+
+      {(
+        [
+          [partitions.back, backRow],
+          [partitions.front, frontRow],
+        ] as const
+      ).flatMap(([cuts, row]) =>
+        cuts.map((x) => (
+          <Block
+            key={`${x} ${row.from}`}
+            size={[wall, wallHeight, row.to - row.from]}
+            position={[x, wallHeight / 2, (row.from + row.to) / 2]}
+            color={colours.wall}
+          />
+        )),
+      )}
     </group>
   );
 }

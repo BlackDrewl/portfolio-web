@@ -13,9 +13,9 @@ export function Bedroom({ room }: { room: Room }) {
   const right = room.width / 2;
   const bedX = left + 0.7;
   return (
-    <group position={[room.x, room.floor, room.z]}>
+    <group position={[room.x, 0, room.z]}>
       <Block size={[1, 0.5, 0.06]} position={[bedX, 0.25, back + 0.03]} color={colours.wood} />
-      <Window x={bedX} back={back} />
+      <Window position={[bedX, 0.8, back - HOUSE.wall / 2]} />
       <Block size={[1, 0.22, 1.6]} position={[bedX, 0.11, back + 0.86]} color={colours.wood} />
       <Block size={[0.95, 0.1, 1.55]} position={[bedX, 0.27, back + 0.86]} color={colours.white} />
       <Block size={[0.97, 0.06, 1]} position={[bedX, 0.33, back + 1.15]} color={colours.blanket} />

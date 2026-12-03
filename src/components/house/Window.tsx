@@ -1,33 +1,34 @@
 "use client";
 
-import { Block } from "./Block";
+import { Block, type Vec3 } from "./Block";
 import { HOUSE } from "./layout";
 import { paneMaterial } from "./looks";
 
 const FRAME = 0.04;
 
-/** A window on a room's back wall: a white frame with a centre bar, and glass that shows the sky. */
+/**
+ * A window set into an outside wall, centred at `position`. The glass runs through the wall, so it shows
+ * from inside and out as the house turns. `along` is the direction the wall runs.
+ */
 export function Window({
-  x,
-  back,
-  y = 1,
+  position,
+  along = "x",
   width = 0.6,
-  height = 0.5,
+  height = 0.4,
 }: {
-  x: number;
-  back: number;
-  y?: number;
+  position: Vec3;
+  along?: "x" | "z";
   width?: number;
   height?: number;
 }) {
-  const white = HOUSE.colours.white;
+  const { wall, colours } = HOUSE;
   return (
-    <group position={[x, y, back]}>
-      <Block size={[width + 2 * FRAME, height + 2 * FRAME, 0.02]} position={[0, 0, 0.01]} color={white} />
-      <mesh position={[0, 0, 0.025]} material={paneMaterial}>
-        <boxGeometry args={[width, height, 0.01]} />
+    <group position={position} rotation={[0, along === "z" ? Math.PI / 2 : 0, 0]}>
+      <Block size={[width + 2 * FRAME, height + 2 * FRAME, wall + 0.02]} position={[0, 0, 0]} color={colours.white} />
+      <mesh material={paneMaterial}>
+        <boxGeometry args={[width, height, wall + 0.03]} />
       </mesh>
-      <Block size={[FRAME / 2, height, 0.012]} position={[0, 0, 0.034]} color={white} />
+      <Block size={[FRAME / 2, height, wall + 0.04]} position={[0, 0, 0]} color={colours.white} />
     </group>
   );
 }

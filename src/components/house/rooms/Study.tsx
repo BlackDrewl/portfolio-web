@@ -15,9 +15,9 @@ export function Study({ room }: { room: Room }) {
   const right = room.width / 2;
   const deskZ = back + 0.32;
   return (
-    <group position={[room.x, room.floor, room.z]}>
+    <group position={[room.x, 0, room.z]}>
       {/* Left of the desk: the monitor and bookshelf fill the wall elsewhere. */}
-      <Window x={left + 0.35} back={back} width={0.45} />
+      <Window position={[left + 0.35, 0.8, back - HOUSE.wall / 2]} width={0.45} />
       <Block size={[1.2, 0.05, 0.55]} position={[-0.2, 0.72, deskZ]} color={colours.wood} />
       {[-1, 1].flatMap((side) =>
         [-1, 1].map((end) => (

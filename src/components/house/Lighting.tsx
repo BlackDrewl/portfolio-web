@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { AmbientLight, DirectionalLight, PointLight } from "three";
-import { Cylinder } from "./Block";
 import { HOUSE, ROOMS } from "./layout";
 import { LOOKS, ROOM_LIGHT, TARGETS, glowMaterial, paneMaterial } from "./looks";
 import { useReducedMotion } from "./useReducedMotion";
@@ -11,10 +10,8 @@ import { useTimeOfDay } from "./useTimeOfDay";
 
 // Per second: most of a change between phases happens in the first second.
 const FADE_RATE = 3;
-// How far each ceiling light hangs below its ceiling.
-const HANG = 0.3;
 
-/** Sun or moon, the general light, and a ceiling light in every room, all following the time of day. */
+/** Sun or moon, the general light, and a warm light in every room, all following the time of day. */
 export function Lighting() {
   const phase = useTimeOfDay();
   const instant = useReducedMotion();
@@ -55,22 +52,17 @@ export function Lighting() {
       <ambientLight ref={ambient} />
       <directionalLight ref={sun} />
       {Object.entries(ROOMS).map(([name, room], i) => (
-        <group key={name} position={[room.x, room.floor + HOUSE.storey, room.z]}>
-          <Cylinder radius={0.008} height={HANG} position={[0, -HANG / 2, 0]} color={HOUSE.colours.dark} />
-          <mesh position={[0, -HANG, 0]} material={glowMaterial}>
-            <cylinderGeometry args={[0.04, 0.1, 0.08, 20]} />
-          </mesh>
-          <pointLight
-            ref={(light) => {
-              roomLights.current[i] = light;
-            }}
-            position={[0, -HANG - 0.1, 0]}
-            color={ROOM_LIGHT.color}
-            intensity={0}
-            distance={ROOM_LIGHT.distance}
-            decay={2}
-          />
-        </group>
+        <pointLight
+          key={name}
+          ref={(light) => {
+            roomLights.current[i] = light;
+          }}
+          position={[room.x, HOUSE.wallHeight - 0.1, room.z]}
+          color={ROOM_LIGHT.color}
+          intensity={0}
+          distance={ROOM_LIGHT.distance}
+          decay={2}
+        />
       ))}
     </>
   );
