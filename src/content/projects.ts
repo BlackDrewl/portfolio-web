@@ -31,7 +31,7 @@ export const projects: Project[] = [
     slug: "rhema-chapel",
     name: "Rhema Chapel Lekki",
     role: "Freelance",
-    period: "Oct 2026 – present",
+    period: "Jan 2027",
     status: "live",
     summary: "The church's website: sermons, events, ministries, media and online giving.",
     highlights: [
