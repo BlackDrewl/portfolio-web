@@ -25,7 +25,7 @@ export const projects: Project[] = [
       "The frontend and API integration for a credit check platform that lets staff query credit bureau APIs to review a customer's credit history.",
       "Mock Java backend services, REST endpoints and PostgreSQL / SQL Server databases to unblock frontend work and testing.",
     ],
-    stack: ["Next.js", "TypeScript", "Java", "PostgreSQL", "SQL Server"],
+    stack: ["Next.js", "TypeScript", "Node.js", "Java", "PostgreSQL", "SQL Server"],
   },
   {
     slug: "rhema-chapel",
