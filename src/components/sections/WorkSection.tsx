@@ -34,7 +34,7 @@ function ProjectCard({ project }: { project: Project }) {
   const { name, role, period, summary, highlights, stack, url } = project;
 
   return (
-    <li className="slide-in grid gap-4 rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+    <li className="slide-in-out grid gap-4 rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
       <div className="flex flex-col gap-1">
         <h4 className="text-2xl font-semibold tracking-tight">{name}</h4>
         <p className="text-sm text-muted">
