@@ -7,7 +7,7 @@ export type Role = {
 };
 
 export const about =
-  "Full-stack developer with hands-on experience from internships, freelance projects and industrial training at Accion Microfinance Bank. I build responsive interfaces in React, Next.js and TypeScript, and backends in Node.js, Express and Java (Spring Boot) on PostgreSQL, SQL Server, MySQL and MongoDB.";
+  "I'm a full-stack developer. For the past 3 years I've been building things real people use: internal tools for a bank's staff, websites for a church and a music academy, and payment flows with Paystack. I like working across the whole stack, from the screen people tap on to the database behind it.";
 
 // Accion is bank work: keep it to what the CV says, with no links.
 export const roles: Role[] = [
