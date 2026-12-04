@@ -28,10 +28,11 @@ export default function Home() {
 
         <House />
 
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
           <Suspense fallback={null}>
             <TimePicker />
           </Suspense>
+          <p className="font-mono text-sm text-scene-muted">Drag to turn the house</p>
         </div>
       </section>
 
