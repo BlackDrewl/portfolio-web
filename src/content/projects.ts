@@ -51,10 +51,11 @@ export const projects: Project[] = [
     summary: "A multi-page site for a Lagos music academy: classes, a resource shop and a page for its Zgold children's ministry.",
     highlights: [
       "Shop catalogue rendered from data, with live filtering by category, instrument and difficulty.",
-      "Cart with quantities and removal, persisted in localStorage, and a validated demo checkout ready for a payment provider.",
+      "Cart with quantities and removal, persisted in localStorage.",
+      "Flutterwave checkout, in test mode, with each payment confirmed with Flutterwave by a serverless function before it counts.",
       "No framework and no build step: plain HTML, CSS and JavaScript, responsive down to phones.",
     ],
-    stack: ["HTML", "CSS", "JavaScript", "Netlify"],
+    stack: ["HTML", "CSS", "JavaScript", "Flutterwave", "Netlify"],
     url: "https://tandtmusicacademy.netlify.app",
   },
   {
