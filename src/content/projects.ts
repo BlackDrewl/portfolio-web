@@ -69,7 +69,7 @@ export const projects: Project[] = [
       "Home, about, portfolio and contact pages.",
       "During the same internship: a Paystack integration with Java backend services, tested end to end.",
     ],
-    stack: ["HTML", "CSS", "JavaScript", "Java", "Paystack"],
+    stack: ["HTML", "CSS", "JavaScript", "Bootstrap", "jQuery", "Java", "Paystack"],
     url: "https://designsynergies.tech",
   },
   {
