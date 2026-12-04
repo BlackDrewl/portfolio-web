@@ -2,7 +2,7 @@ export type Role = {
   title: string;
   org: string;
   period: string;
-  // One line: the detail lives on the Work section, so this stays a quick scan.
+  // Short: the detail lives on the Work section. Roles with no project card there can say a little more.
   line: string;
 };
 
@@ -27,7 +27,7 @@ export const roles: Role[] = [
     title: "Full-stack developer intern",
     org: "Yattir Consultancy",
     period: "Mar – Jun 2026",
-    line: "Built and deployed 2 websites and 1 web app, and fixed intermittent failures between the Node.js layer and Java backend APIs.",
+    line: "Built and deployed 2 websites and 1 web application, making the calls on stack, structure and hosting. Built both the frontend (React) and the backend (Node.js, Express, Java, MongoDB), and fixed incorrect calls from the Node.js layer to Java backend APIs that were causing intermittent failures.",
   },
   {
     title: "Frontend developer intern",
