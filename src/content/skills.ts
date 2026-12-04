@@ -10,5 +10,5 @@ export const skillGroups: SkillGroup[] = [
   { title: "Hosting", skills: ["Vercel", "Netlify"] },
   { title: "Testing", skills: ["Vitest"] },
   { title: "Payments", skills: ["Paystack", "Flutterwave"] },
-  { title: "Tools", skills: ["Git", "GitHub", "Vite"] },
+  { title: "Tools", skills: ["Git", "GitHub", "Vite", "Postman"] },
 ];
