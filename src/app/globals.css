@@ -10,12 +10,14 @@
   color-scheme: light dark;
 
   --l-bg: 0.985;
+  --l-surface: 1;
   --l-fg: 0.21;
   --l-muted: 0.48;
   --l-accent: 0.5;
   --l-border: 0.9;
 
   --background: oklch(var(--l-bg) 0.008 var(--hue));
+  --surface: oklch(var(--l-surface) 0.006 var(--hue));
   --foreground: oklch(var(--l-fg) 0.02 var(--hue));
   --muted: oklch(var(--l-muted) 0.03 var(--hue));
   --accent: oklch(var(--l-accent) var(--chroma) var(--hue));
@@ -25,6 +27,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --l-bg: 0.16;
+    --l-surface: 0.2;
     --l-fg: 0.95;
     --l-muted: 0.72;
     --l-accent: 0.78;
@@ -76,6 +79,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
