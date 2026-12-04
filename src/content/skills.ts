@@ -1,12 +1,14 @@
 export type SkillGroup = { title: string; skills: string[] };
 
+// Only what the site shows in use: each skill should appear in a project or role above it.
+// Add a skill when the project that uses it ships.
 export const skillGroups: SkillGroup[] = [
-  { title: "Languages", skills: ["TypeScript", "JavaScript", "Java", "Python", "PHP"] },
-  { title: "Frontend", skills: ["React", "Next.js", "Vue.js", "Three.js", "Tailwind CSS", "HTML", "CSS"] },
-  { title: "Backend", skills: ["Node.js", "Nest.js", "Express", "Spring Boot", "Laravel"] },
-  { title: "Databases", skills: ["PostgreSQL", "SQL Server", "MySQL", "MongoDB", "Supabase"] },
-  { title: "DevOps & hosting", skills: ["Docker", "Vercel", "Netlify", "Render", "Neon"] },
-  { title: "Testing", skills: ["Jest", "Vitest", "Pest", "JUnit", "Playwright"] },
+  { title: "Languages", skills: ["TypeScript", "JavaScript", "Java"] },
+  { title: "Frontend", skills: ["React", "Next.js", "Three.js", "Tailwind CSS", "HTML", "CSS"] },
+  { title: "Backend", skills: ["Node.js", "Express", "Spring Boot"] },
+  { title: "Databases", skills: ["PostgreSQL", "SQL Server", "MongoDB", "Supabase"] },
+  { title: "Hosting", skills: ["Vercel", "Netlify"] },
+  { title: "Testing", skills: ["Vitest"] },
   { title: "Payments", skills: ["Paystack", "Flutterwave"] },
-  { title: "Tools", skills: ["Git", "GitHub", "Vite", "Postman", "Swagger"] },
+  { title: "Tools", skills: ["Git", "GitHub", "Vite"] },
 ];
