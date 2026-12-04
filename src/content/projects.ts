@@ -39,7 +39,7 @@ export const projects: Project[] = [
       "Events calendar where past events hide themselves, plus a \"This week\" view with a \"Next up\" badge.",
       "Birthday celebrants with photo uploads, moderated through Supabase before they appear.",
     ],
-    stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "Supabase", "Netlify"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Netlify"],
     url: "https://rciclekki.netlify.app",
   },
   {
