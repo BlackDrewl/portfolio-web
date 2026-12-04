@@ -115,3 +115,22 @@ body {
     scroll-behavior: smooth;
   }
 }
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+
+/* Browsers without scroll-driven animations just show the cards. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .slide-in {
+      animation: slide-in linear both;
+      animation-timeline: view();
+      /* A fixed distance, not a %, so tall cards on phones aren't faded for most of a screen. */
+      animation-range: entry 0% entry 12rem;
+    }
+  }
+}
