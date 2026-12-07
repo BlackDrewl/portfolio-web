@@ -7,7 +7,7 @@ export type Role = {
 };
 
 export const about =
-  "I'm a full-stack developer. For the past 2 years I've been building web applications end to end: internal tools for a bank's staff, websites for a church and a music academy, and payment flows with Paystack and Flutterwave. I like working across the whole stack, from the screen people tap on to the database behind it.";
+  "I'm a Full-Stack Developer. For the past 2 years I've been building web applications end to end: internal tools for a bank's staff, websites for a church and a music academy, and payment flows with Paystack and Flutterwave. I like working across the whole stack, from the screen people tap on to the database behind it.";
 
 // Accion is bank work: keep it to what the CV says, with no links.
 export const roles: Role[] = [

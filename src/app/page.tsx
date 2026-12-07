@@ -18,9 +18,9 @@ export default function Home() {
           <p className="font-mono text-sm text-scene-accent">Lagos, Nigeria</p>
           <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Welcome to my home.</h1>
           <p className="max-w-xl text-lg text-scene-muted">
-            I&apos;m Dahunsi Oluwadabira, a full-stack developer. Look around, or scroll down to{" "}
+            I&apos;m Dahunsi Oluwadabira, a Full-Stack Developer. Look around, or scroll down to{" "}
             <a href="#work" className="font-semibold text-scene-fg underline decoration-scene-accent decoration-2 underline-offset-4">
-              my work
+              My Work
             </a>
             .
           </p>
