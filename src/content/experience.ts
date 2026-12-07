@@ -12,7 +12,7 @@ export const about =
 // Accion is bank work: keep it to what the CV says, with no links.
 export const roles: Role[] = [
   {
-    title: "Industrial trainee",
+    title: "Frontend developer",
     org: "Accion Microfinance Bank",
     period: "Jun 2026 – Jan 2027",
     line: "Internal Next.js tools for the bank's staff: a digital growth platform used by a team of 10+, and a credit check platform.",
@@ -24,19 +24,19 @@ export const roles: Role[] = [
     line: "Websites for Rhema Chapel Lekki and T&T Music Academy, including a section for Zgold Ministries.",
   },
   {
-    title: "Full-stack developer intern",
+    title: "Full-stack developer",
     org: "Yattir Consultancy",
     period: "Mar – Jun 2026",
     line: "Built and deployed 2 websites and 1 web application, making the calls on stack, structure and hosting. Built both the frontend (React) and the backend (Node.js, Express, Java, MongoDB), and fixed incorrect calls from the Node.js layer to Java backend APIs that were causing intermittent failures.",
   },
   {
-    title: "Frontend developer intern",
+    title: "Frontend developer",
     org: "NomiWorld",
     period: "Mar – Jun 2025",
     line: "Responsive React and TypeScript interfaces, with airtime and data APIs for real-time purchases.",
   },
   {
-    title: "Full-stack developer intern",
+    title: "Full-stack developer",
     org: "Design Synergies",
     period: "Jan – Mar 2025",
     line: "Shipped 4 websites end to end, including a Paystack integration with Java backend services.",

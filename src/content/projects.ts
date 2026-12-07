@@ -16,7 +16,7 @@ export const projects: Project[] = [
   {
     slug: "accion",
     name: "Accion Microfinance Bank",
-    role: "Industrial trainee",
+    role: "Frontend developer",
     period: "Jun 2026 – Jan 2027",
     status: "current",
     summary: "Internal tools for the bank's staff. No public links: these run inside the bank.",
@@ -61,13 +61,13 @@ export const projects: Project[] = [
   {
     slug: "design-synergies",
     name: "Design Synergies",
-    role: "Full-stack intern",
+    role: "Full-stack developer",
     period: "Jan – Mar 2025",
     status: "live",
-    summary: "The company's website, on its own domain, built during my internship alongside three other client sites.",
+    summary: "The company's website, on its own domain, built alongside three other client sites while I worked there.",
     highlights: [
       "Home, about, portfolio and contact pages.",
-      "During the same internship: a Paystack integration with Java backend services, tested end to end.",
+      "In the same role: a Paystack integration with Java backend services, tested end to end.",
     ],
     stack: ["HTML", "CSS", "JavaScript", "Bootstrap", "jQuery", "Java", "Paystack"],
     url: "https://designsynergies.tech",
