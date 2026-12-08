@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteSidebar } from "@/components/SiteSidebar";
 import { TimeOfDay } from "@/components/TimeOfDay";
@@ -61,6 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <SiteSidebar />
         <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+        {/* Cookieless page views (page, country, referrer); only collects on Vercel deployments. */}
+        <Analytics />
       </body>
     </html>
   );
