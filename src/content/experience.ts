@@ -12,7 +12,7 @@ export const about =
 // Accion is bank work: keep it to what the CV says, with no links.
 export const roles: Role[] = [
   {
-    title: "Frontend developer",
+    title: "Full-stack developer",
     org: "Accion Microfinance Bank",
     period: "Jun 2026 – Jan 2027",
     line: "Internal Next.js tools for the bank's staff: a digital growth platform used by a team of 10+, and a credit check platform.",
