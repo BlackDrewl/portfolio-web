@@ -37,3 +37,16 @@ export function fitDistance(box: Box, yaw: number, pitch: number, fovY: number, 
       }
   return distance;
 }
+
+/**
+ * The distance that fits the box from every side at this pitch, so turning the camera never changes it.
+ * A box looks the same turned half way round, so checking half a circle covers all of it.
+ */
+export function steadyFitDistance(box: Box, pitch: number, fovY: number, aspect: number, margin = 1.1): number {
+  const STEPS = 48;
+  let distance = 0;
+  for (let i = 0; i < STEPS; i++) {
+    distance = Math.max(distance, fitDistance(box, (i / STEPS) * Math.PI, pitch, fovY, aspect, margin));
+  }
+  return distance;
+}

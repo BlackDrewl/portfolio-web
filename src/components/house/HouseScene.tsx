@@ -1,16 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { CameraRig } from "./CameraRig";
 import { HouseShell } from "./HouseShell";
 import { Lighting } from "./Lighting";
 import { Rooms } from "./Rooms";
 import { OFFSET, VIEWS, type ViewId } from "./views";
+import { ZOOM, zoomBy } from "./zoom";
 
 export function HouseScene() {
   const [viewId, setViewId] = useState<ViewId>("house");
   const view = VIEWS.find(({ id }) => id === viewId) ?? VIEWS[0];
+  // A ref, not state: the camera reads it every frame, so changing it needn't re-render anything.
+  const zoom = useRef(1);
 
   return (
     <div className="flex h-full flex-col gap-3">
@@ -24,7 +27,7 @@ export function HouseScene() {
             camera={{ fov: 35 }}
             className="cursor-grab touch-pan-y active:cursor-grabbing"
           >
-            <CameraRig view={view} />
+            <CameraRig view={view} zoom={zoom} />
             <group position={OFFSET}>
               {/* Inside the group: the room lights are placed in house coordinates. */}
               <Lighting />
@@ -32,6 +35,24 @@ export function HouseScene() {
               <Rooms />
             </group>
           </Canvas>
+        </div>
+        <div className="absolute right-2 bottom-2 flex flex-col gap-1">
+          {(
+            [
+              ["Zoom in", "+", 1 / ZOOM.step],
+              ["Zoom out", "−", ZOOM.step],
+            ] as const
+          ).map(([label, sign, factor]) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              onClick={() => zoomBy(zoom, factor)}
+              className="size-9 rounded-full border border-scene-muted/40 bg-sky-a/70 font-mono text-lg text-scene-fg backdrop-blur-sm transition-colors hover:border-scene-accent"
+            >
+              {sign}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -41,7 +62,10 @@ export function HouseScene() {
             key={id}
             type="button"
             aria-pressed={id === viewId}
-            onClick={() => setViewId(id)}
+            onClick={() => {
+              setViewId(id);
+              zoom.current = 1;
+            }}
             className="rounded-full border border-scene-muted/40 px-3 py-1 font-mono text-sm text-scene-fg transition-colors hover:border-scene-accent aria-pressed:border-scene-accent aria-pressed:bg-scene-accent aria-pressed:text-sky-a"
           >
             {label}

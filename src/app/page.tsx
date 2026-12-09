@@ -32,7 +32,7 @@ export default function Home() {
           <Suspense fallback={null}>
             <TimePicker />
           </Suspense>
-          <p className="font-mono text-sm text-scene-muted">Drag to turn the house</p>
+          <p className="font-mono text-sm text-scene-muted">Drag to turn the house, pinch or ctrl+scroll to zoom</p>
         </div>
       </section>
 
