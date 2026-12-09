@@ -13,7 +13,7 @@ const HouseScene = dynamic(() => import("./HouseScene").then((m) => m.HouseScene
 export function House() {
   return (
     // The canvas sizes itself to this box, so the box needs a real height.
-    <div aria-hidden className="relative mt-8 min-h-72 flex-1">
+    <div className="relative mt-8 min-h-[26rem] flex-1 sm:min-h-[32rem]">
       <div className="absolute inset-0">
         <HouseScene />
       </div>
