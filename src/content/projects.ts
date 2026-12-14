@@ -10,6 +10,8 @@ export type Project = {
   highlights: string[];
   stack: string[];
   url?: string;
+  /** A screenshot of the live site's first screen, in public/previews, cropped to 16:10. */
+  preview?: string;
 };
 
 export const projects: Project[] = [
@@ -41,6 +43,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Netlify"],
     url: "https://rciclekki.netlify.app",
+    preview: "/previews/rhema-chapel.webp",
   },
   {
     slug: "tt-music-academy",
@@ -57,6 +60,7 @@ export const projects: Project[] = [
     ],
     stack: ["HTML", "CSS", "JavaScript", "Flutterwave", "Netlify"],
     url: "https://tandtmusicacademy.netlify.app",
+    preview: "/previews/tt-music-academy.webp",
   },
   {
     slug: "design-synergies",
@@ -71,6 +75,7 @@ export const projects: Project[] = [
     ],
     stack: ["HTML", "CSS", "JavaScript", "Bootstrap", "jQuery", "Java", "Paystack"],
     url: "https://designsynergies.tech",
+    preview: "/previews/design-synergies.webp",
   },
   {
     slug: "cube",
@@ -86,6 +91,7 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "Three.js", "Vite", "Vitest"],
     url: "https://blackdrewl-cube.netlify.app",
+    preview: "/previews/cube.webp",
   },
   {
     slug: "compiler",
