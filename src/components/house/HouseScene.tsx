@@ -1,31 +1,77 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { CameraRig } from "./CameraRig";
 import { HouseShell } from "./HouseShell";
 import { Lighting } from "./Lighting";
 import { Rooms } from "./Rooms";
-import { HOUSE, HOUSE_HEIGHT } from "./layout";
-
-// What must stay in view, in scene units: the house from its back wall to the mailbox out front, plus a little air.
-const CONTENT = { back: -HOUSE.depth / 2, front: HOUSE.depth / 2 + 1.3, halfWidth: HOUSE.width / 2 + 0.3 };
-const CENTRE_Z = (CONTENT.back + CONTENT.front) / 2;
-// A ball around all of it: whichever way the house is turned, the ball's outline is the same, so it always fits.
-const RADIUS = Math.hypot(CONTENT.halfWidth, (CONTENT.front - CONTENT.back) / 2, HOUSE_HEIGHT / 2);
+import { OFFSET, VIEWS, type ViewId } from "./views";
+import { ZOOM, zoomBy } from "./zoom";
 
 export function HouseScene() {
+  const [viewId, setViewId] = useState<ViewId>("house");
+  const view = VIEWS.find(({ id }) => id === viewId) ?? VIEWS[0];
+  // A ref, not state: the camera reads it every frame, so changing it needn't re-render anything.
+  const zoom = useRef(1);
+
   return (
-    // Capped at 2x: past that, extra pixels cost GPU time without looking any sharper.
-    // touch-pan-y leaves vertical swipes to the browser so phones still scroll past; sideways ones turn the house.
-    <Canvas dpr={[1, 2]} camera={{ fov: 35 }} className="cursor-grab touch-pan-y active:cursor-grabbing">
-      <CameraRig radius={RADIUS} />
-      {/* Centred on the middle of what's in view, so the camera can simply circle the origin. */}
-      <group position={[0, -HOUSE.wallHeight / 2, -CENTRE_Z]}>
-        {/* Inside the group: the room lights are placed in house coordinates. */}
-        <Lighting />
-        <HouseShell />
-        <Rooms />
-      </group>
-    </Canvas>
+    <div className="flex h-full flex-col gap-3">
+      <div className="relative min-h-0 flex-1">
+        <div className="absolute inset-0">
+          {/* Capped at 2x: past that, extra pixels cost GPU time without looking any sharper.
+              touch-pan-y leaves vertical swipes to the browser so phones still scroll past; sideways ones turn the house. */}
+          <Canvas
+            aria-hidden
+            dpr={[1, 2]}
+            camera={{ fov: 35 }}
+            className="cursor-grab touch-pan-y active:cursor-grabbing"
+          >
+            <CameraRig view={view} zoom={zoom} />
+            <group position={OFFSET}>
+              {/* Inside the group: the room lights are placed in house coordinates. */}
+              <Lighting />
+              <HouseShell />
+              <Rooms />
+            </group>
+          </Canvas>
+        </div>
+        <div className="absolute right-2 bottom-2 flex flex-col gap-1">
+          {(
+            [
+              ["Zoom in", "+", 1 / ZOOM.step],
+              ["Zoom out", "−", ZOOM.step],
+            ] as const
+          ).map(([label, sign, factor]) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              onClick={() => zoomBy(zoom, factor)}
+              className="size-9 rounded-full border border-scene-muted/40 bg-sky-a/70 font-mono text-lg text-scene-fg backdrop-blur-sm transition-colors hover:border-scene-accent"
+            >
+              {sign}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <nav aria-label="Go to a part of the house" className="flex flex-wrap gap-2">
+        {VIEWS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={id === viewId}
+            onClick={() => {
+              setViewId(id);
+              zoom.current = 1;
+            }}
+            className="rounded-full border border-scene-muted/40 px-3 py-1 font-mono text-sm text-scene-fg transition-colors hover:border-scene-accent aria-pressed:border-scene-accent aria-pressed:bg-scene-accent aria-pressed:text-sky-a"
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+    </div>
   );
 }
