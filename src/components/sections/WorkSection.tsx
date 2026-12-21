@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { projects, type Project, type ProjectStatus } from "@/content/projects";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Section } from "@/components/sections/Section";
@@ -33,7 +34,7 @@ export function WorkSection() {
 }
 
 function ProjectCard({ project }: { project: Project }) {
-  const { name, role, period, summary, highlights, stack, url } = project;
+  const { name, role, period, summary, highlights, stack, url, preview } = project;
 
   return (
     <li
@@ -53,6 +54,19 @@ function ProjectCard({ project }: { project: Project }) {
             className="mt-2 w-fit text-sm text-accent underline underline-offset-4"
           >
             {new URL(url).hostname} ↗
+          </a>
+        )}
+        {url && preview && (
+          // The hostname link above already names the site, so this copy is skipped by keyboard and screen readers.
+          <a href={url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden className="group mt-4 block">
+            <Image
+              src={preview}
+              alt=""
+              width={960}
+              height={600}
+              sizes="(min-width: 1024px) 30vw, 90vw"
+              className="rounded-lg border border-border transition-transform duration-300 group-hover:-translate-y-1"
+            />
           </a>
         )}
       </div>
