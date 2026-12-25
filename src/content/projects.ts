@@ -1,3 +1,9 @@
+import type { StaticImageData } from "next/image";
+import cube from "./previews/cube.webp";
+import designSynergies from "./previews/design-synergies.webp";
+import rhemaChapel from "./previews/rhema-chapel.webp";
+import ttMusicAcademy from "./previews/tt-music-academy.webp";
+
 export type ProjectStatus = "current" | "live" | "soon";
 
 export type Project = {
@@ -10,8 +16,8 @@ export type Project = {
   highlights: string[];
   stack: string[];
   url?: string;
-  /** A screenshot of the live site's first screen, in public/previews, cropped to 16:10. */
-  preview?: string;
+  /** A screenshot of the live site's first screen, cropped to 16:10. Imported, so Next also makes its blurred placeholder. */
+  preview?: StaticImageData;
 };
 
 export const projects: Project[] = [
@@ -43,7 +49,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Netlify"],
     url: "https://rciclekki.netlify.app",
-    preview: "/previews/rhema-chapel.webp",
+    preview: rhemaChapel,
   },
   {
     slug: "tt-music-academy",
@@ -60,7 +66,7 @@ export const projects: Project[] = [
     ],
     stack: ["HTML", "CSS", "JavaScript", "Flutterwave", "Netlify"],
     url: "https://tandtmusicacademy.netlify.app",
-    preview: "/previews/tt-music-academy.webp",
+    preview: ttMusicAcademy,
   },
   {
     slug: "design-synergies",
@@ -75,7 +81,7 @@ export const projects: Project[] = [
     ],
     stack: ["HTML", "CSS", "JavaScript", "Bootstrap", "jQuery", "Java", "Paystack"],
     url: "https://designsynergies.tech",
-    preview: "/previews/design-synergies.webp",
+    preview: designSynergies,
   },
   {
     slug: "cube",
@@ -91,7 +97,7 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "Three.js", "Vite", "Vitest"],
     url: "https://blackdrewl-cube.netlify.app",
-    preview: "/previews/cube.webp",
+    preview: cube,
   },
   {
     slug: "compiler",

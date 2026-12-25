@@ -62,8 +62,7 @@ function ProjectCard({ project }: { project: Project }) {
             <Image
               src={preview}
               alt=""
-              width={960}
-              height={600}
+              placeholder="blur"
               sizes="(min-width: 1024px) 30vw, 90vw"
               className="rounded-lg border border-border transition-transform duration-300 group-hover:-translate-y-1"
             />

@@ -19,10 +19,10 @@ test("every project gets a card that slides", () => {
 });
 
 test("projects with a live site show its preview, and only those", () => {
-  const { container } = render(<WorkSection />);
-  const shown = [...container.querySelectorAll("img")].map((img) => decodeURIComponent(img.getAttribute("src") ?? ""));
-  const expected = projects.filter((p) => p.url && p.preview).map((p) => p.preview as string);
-  expect(expected.length).toBeGreaterThan(0);
-  for (const preview of expected) expect(shown.some((src) => src.includes(preview))).toBe(true);
-  expect(shown).toHaveLength(expected.length);
+  render(<WorkSection />);
+  expect(projects.some((p) => p.url && p.preview)).toBe(true);
+  for (const { name, url, preview } of projects) {
+    const card = screen.getByRole("heading", { level: 4, name }).closest("[data-reveal-card]");
+    expect(card?.querySelectorAll("img")).toHaveLength(url && preview ? 1 : 0);
+  }
 });
