@@ -18,12 +18,6 @@ export const roles: Role[] = [
     line: "Internal Next.js tools for the bank's staff: a digital growth platform used by a team of 10+, and a credit check platform.",
   },
   {
-    title: "Web developer",
-    org: "Freelance",
-    period: "Present",
-    line: "The website for Rhema Chapel Lekki.",
-  },
-  {
     title: "Full-stack developer (intern)",
     org: "Yattir Consultancy",
     period: "Mar – Jun 2026",
@@ -39,7 +33,7 @@ export const roles: Role[] = [
     title: "Full-stack developer (intern)",
     org: "Design Synergies",
     period: "Jan – Mar 2025",
-    line: "Shipped 4 websites end to end, including a Paystack integration with Java backend services. Also built the T&T Music Academy site.",
+    line: "Shipped 4 websites end to end, including a Paystack integration with Java backend services. Also built the Rhema Chapel Lekki and T&T Music Academy sites.",
   },
 ];
 
