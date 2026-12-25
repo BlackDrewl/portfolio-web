@@ -1,7 +1,8 @@
 import { Section } from "@/components/sections/Section";
+import { EMAIL } from "@/content/contact";
 
 const channels = [
-  { label: "Email", value: "dahunsidabira@gmail.com", href: "mailto:dahunsidabira@gmail.com" },
+  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
   { label: "GitHub", value: "github.com/BlackDrewl", href: "https://github.com/BlackDrewl" },
 ] as const;
 
