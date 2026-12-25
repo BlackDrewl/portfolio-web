@@ -21,7 +21,7 @@ export const roles: Role[] = [
     title: "Web developer",
     org: "Freelance",
     period: "Feb 2025 – present",
-    line: "Websites for Rhema Chapel Lekki and T&T Music Academy, including a section for Zgold Ministries.",
+    line: "The website for Rhema Chapel Lekki.",
   },
   {
     title: "Full-stack developer",
@@ -39,7 +39,7 @@ export const roles: Role[] = [
     title: "Full-stack developer",
     org: "Design Synergies",
     period: "Jan – Mar 2025",
-    line: "Shipped 4 websites end to end, including a Paystack integration with Java backend services.",
+    line: "Shipped 4 websites end to end, T&T Music Academy's among them, and a Paystack integration with Java backend services.",
   },
 ];
 

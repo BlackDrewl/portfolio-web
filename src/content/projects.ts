@@ -54,7 +54,7 @@ export const projects: Project[] = [
   {
     slug: "tt-music-academy",
     name: "T&T Music Academy",
-    role: "Freelance",
+    role: "Full-stack developer, Design Synergies",
     period: "Feb 2025",
     status: "live",
     summary: "A multi-page site for a Lagos music academy: classes, a resource shop and a page for its Zgold children's ministry.",
