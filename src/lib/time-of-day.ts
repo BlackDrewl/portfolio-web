@@ -1,20 +1,23 @@
 /**
- * Sets `data-time` on <html> to dawn | day | dusk | night, based on the time in Lagos.
+ * Sets `data-time` on <html> to dawn | day | dusk | night, based on the time in Lagos,
+ * or on the visitor's own clock with ?place=here.
  * CSS reads that attribute to pick the colour palette.
  *
  * This function is serialised with .toString() into an inline <head> script,
  * so it must stay self-contained: no imports, no references to outside variables.
  *
  * Preview any phase with ?time=dawn|day|dusk|night
- * `preview` is passed by the client component; the inline script calls it with no
- * argument and reads the URL itself.
+ * The client component passes `preview` and `place`; the inline script calls it with no
+ * arguments and reads the URL itself.
  */
-export function applyTimeOfDay(preview?: string | null): void {
+export function applyTimeOfDay(preview?: string | null, place?: string | null): void {
   const phases = ["dawn", "day", "dusk", "night"];
   const root = document.documentElement;
 
   if (preview === undefined) {
-    preview = new URLSearchParams(window.location.search).get("time");
+    const params = new URLSearchParams(window.location.search);
+    preview = params.get("time");
+    place = params.get("place");
   }
   if (preview && phases.includes(preview)) {
     root.dataset.time = preview;
@@ -23,8 +26,9 @@ export function applyTimeOfDay(preview?: string | null): void {
 
   // Lagos sits near the equator, so sunrise/sunset barely move during the year
   // (around 06:45 and 18:50), which makes fixed hour ranges good enough.
+  // Elsewhere they are a fair guess, and simpler than working out each visitor's sunrise.
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Africa/Lagos",
+    timeZone: place === "here" ? undefined : "Africa/Lagos",
     hour: "numeric",
     minute: "numeric",
     hourCycle: "h23",
