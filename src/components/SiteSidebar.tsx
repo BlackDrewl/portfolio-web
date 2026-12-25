@@ -27,7 +27,7 @@ export function SiteSidebar() {
         <a
           href="/cv.pdf"
           download="Dahunsi-Oluwadabira-CV.pdf"
-          className="press ml-auto rounded-full bg-accent px-4 py-2.5 text-center text-sm leading-6 font-medium text-background hover:opacity-90 md:mt-auto md:ml-0 md:py-2 md:leading-5 md:sidebar-closed:hidden"
+          className="press relative ml-auto rounded-full bg-accent px-3 py-1.5 text-center text-sm font-medium text-background after:absolute after:-inset-1.5 md:after:hidden hover:opacity-90 md:mt-auto md:ml-0 md:py-2 md:sidebar-closed:hidden"
         >
           Download CV
         </a>
