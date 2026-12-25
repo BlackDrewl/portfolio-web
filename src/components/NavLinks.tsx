@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const sections = [
@@ -52,7 +53,9 @@ function useActiveSection(): SectionId {
 }
 
 export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  const active = useActiveSection();
+  const section = useActiveSection();
+  // Case studies have none of the home page's sections to scroll through.
+  const active = usePathname().startsWith("/work/") ? "work" : section;
 
   return sections.map(({ id, label }) => (
     <Link

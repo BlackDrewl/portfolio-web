@@ -8,6 +8,8 @@ const config = {
   testEnvironment: "jsdom",
   // A running dev server rewrites .next while Jest indexes files, which crashes the run.
   modulePathIgnorePatterns: ["<rootDir>/.next/"],
+  // Imports with @/ already work; this is for jest.mock("@/..."), which doesn't go through the compiler.
+  moduleNameMapper: { "^@/(.*)$": "<rootDir>/src/$1" },
 };
 
 export default createJestConfig(config);

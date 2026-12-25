@@ -36,6 +36,8 @@ export function CameraRig({ view, zoom }: { view: View; zoom: RefObject<number> 
 
   useEffect(() => {
     target.current.pitch = MathUtils.clamp(view.pitch, PITCH.min, PITCH.max);
+    // The nearest full turn, so it swings the short way round.
+    if (view.faceOn) target.current.yaw = Math.round(target.current.yaw / (2 * Math.PI)) * 2 * Math.PI;
   }, [view]);
 
   useEffect(() => {

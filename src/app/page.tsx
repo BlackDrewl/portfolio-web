@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { House } from "@/components/house/House";
-import { TimePicker } from "@/components/TimePicker";
+import { ScenePickers } from "@/components/ScenePickers";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { WorkSection } from "@/components/sections/WorkSection";
@@ -29,7 +29,7 @@ export default function Home() {
 
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
           <Suspense fallback={null}>
-            <TimePicker />
+            <ScenePickers />
           </Suspense>
           <p className="text-sm text-scene-muted">
             Drag to turn the house,{" "}
