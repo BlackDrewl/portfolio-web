@@ -66,7 +66,7 @@ export function HouseScene() {
               setViewId(id);
               zoom.current = startZoom;
             }}
-            className="press rounded-full border border-scene-muted/40 px-3 py-1 font-mono text-sm text-scene-fg pointer-coarse:min-h-11 pointer-coarse:px-4 hover:border-scene-accent aria-pressed:border-scene-accent aria-pressed:bg-scene-accent aria-pressed:text-sky-a"
+            className="press rounded-full border border-scene-muted/40 px-3 py-1 text-sm text-scene-fg pointer-coarse:min-h-11 pointer-coarse:px-4 hover:border-scene-accent aria-pressed:border-scene-accent aria-pressed:bg-scene-accent aria-pressed:text-sky-a"
           >
             {label}
           </button>

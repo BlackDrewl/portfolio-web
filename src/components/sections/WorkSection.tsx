@@ -18,7 +18,7 @@ export function WorkSection() {
     >
       {groups.map(({ status, title }) => (
         <div key={status} className="flex flex-col gap-4">
-          <h3 className="font-mono text-sm text-accent">{title}</h3>
+          <h3 className="text-xl font-semibold tracking-tight text-accent">{title}</h3>
           <ul className="flex flex-col gap-6">
             {projects
               .filter((p) => p.status === status)
@@ -71,9 +71,9 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="flex flex-col gap-4">
-        <p className="text-lg">{summary}</p>
+        <p className="max-w-[60ch] text-lg text-pretty">{summary}</p>
         {highlights.length > 0 && (
-          <ul className="flex list-disc flex-col gap-2 pl-5 text-muted marker:text-accent">
+          <ul className="flex max-w-[70ch] list-disc flex-col gap-2 pl-5 text-pretty text-muted marker:text-accent">
             {highlights.map((h) => (
               <li key={h}>{h}</li>
             ))}

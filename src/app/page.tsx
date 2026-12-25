@@ -15,10 +15,9 @@ export default function Home() {
         className="relative flex min-h-[calc(100svh-3rem)] scroll-mt-12 flex-col bg-linear-to-b from-sky-a to-sky-b px-4 py-10 text-scene-fg [--focus:var(--scene-fg)] sm:px-6 md:min-h-svh md:scroll-mt-0"
       >
         <div className="flex flex-col gap-3">
-          <p className="font-mono text-sm text-scene-accent">Lagos, Nigeria</p>
           <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Welcome to my home.</h1>
           <p className="max-w-xl text-lg text-scene-muted">
-            I&apos;m Dahunsi Oluwadabira, a Full-Stack Developer. Look around, or scroll down to{" "}
+            I&apos;m Dahunsi Oluwadabira, a Full-Stack Developer in Lagos, Nigeria. Look around, or scroll down to{" "}
             <a href="#work" className="font-semibold text-scene-fg underline decoration-scene-accent decoration-2 underline-offset-4">
               My Work
             </a>
@@ -32,7 +31,11 @@ export default function Home() {
           <Suspense fallback={null}>
             <TimePicker />
           </Suspense>
-          <p className="font-mono text-sm text-scene-muted">Drag to turn the house, pinch or ctrl+scroll to zoom</p>
+          <p className="text-sm text-scene-muted">
+            Drag to turn the house,{" "}
+            <span className="pointer-coarse:hidden">ctrl+scroll to zoom</span>
+            <span className="hidden pointer-coarse:inline">pinch to zoom</span>
+          </p>
         </div>
       </section>
 

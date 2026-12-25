@@ -16,7 +16,7 @@ export function TimePicker() {
   const current = useSearchParams().get("time") ?? "";
 
   return (
-    <label className="flex w-fit items-center gap-2 font-mono text-sm text-scene-muted">
+    <label className="flex w-fit items-center gap-2 text-sm text-scene-muted">
       Time
       <select
         // 16px on touch: iPhones zoom the page when a smaller field is opened.

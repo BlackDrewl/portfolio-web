@@ -15,7 +15,7 @@ export function HouseLoading() {
         <path d="M12 22v28h40V22" />
         <path d="M27 50V36h10v14" />
       </svg>
-      <p className="font-mono text-sm">Opening the door…</p>
+      <p className="text-sm">Opening the door…</p>
     </div>
   );
 }
