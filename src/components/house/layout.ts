@@ -38,6 +38,9 @@ export const HOUSE = {
     lampshade: "#e8b85c",
     mailbox: "#2f5d50",
     flag: "#d64545",
+    letter: "#fbf7ec",
+    cloud: "#eef2f5",
+    rain: "#a9c9e6",
   },
 } as const;
 

@@ -1,5 +1,6 @@
 import { Color, MeshStandardMaterial, Vector3 } from "three";
 import { HOUSE } from "./layout";
+import type { Condition } from "@/lib/weather-types";
 import type { Phase } from "./useTimeOfDay";
 
 type Look = {
@@ -38,6 +39,21 @@ export const LOOKS: Record<Phase, Look> = {
     glow: 1,
   },
 };
+
+/**
+ * What the weather does to the time of day: how much of the sun and general light gets through,
+ * and how far the lamps come on because it is gloomy.
+ */
+export const WEATHER_LIGHT: Record<Condition, { sun: number; ambient: number; glow: number }> = {
+  clear: { sun: 1, ambient: 1, glow: 0 },
+  cloudy: { sun: 0.6, ambient: 0.9, glow: 0 },
+  rain: { sun: 0.35, ambient: 0.8, glow: 0.35 },
+  storm: { sun: 0.2, ambient: 0.65, glow: 0.6 },
+  snow: { sun: 0.5, ambient: 0.95, glow: 0.25 },
+};
+
+/** How far the windows are open, 0 to 1. A plain object that every window reads each frame, like the shared materials below. */
+export const airing = { open: 0 };
 
 /** The same looks as three.js objects, built once so the fade doesn't allocate every frame. */
 export const TARGETS = Object.fromEntries(
