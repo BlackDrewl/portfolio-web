@@ -44,7 +44,7 @@
   --sky-b: oklch(0.94 0.04 220);
   --scene-fg: oklch(0.22 0.03 250);
   --scene-muted: oklch(0.38 0.03 250);
-  --scene-accent: oklch(0.45 0.14 250);
+  --scene-accent: oklch(0.41 0.14 250);
 }
 
 :root[data-time="dawn"] {
@@ -53,8 +53,8 @@
   --sky-a: oklch(0.72 0.1 320);
   --sky-b: oklch(0.9 0.08 50);
   --scene-fg: oklch(0.24 0.04 330);
-  --scene-muted: oklch(0.38 0.04 330);
-  --scene-accent: oklch(0.48 0.15 30);
+  --scene-muted: oklch(0.34 0.04 330);
+  --scene-accent: oklch(0.35 0.13 30);
 }
 
 :root[data-time="dusk"] {
@@ -63,7 +63,7 @@
   --sky-a: oklch(0.36 0.12 300);
   --sky-b: oklch(0.52 0.15 40);
   --scene-fg: oklch(0.97 0.01 60);
-  --scene-muted: oklch(0.88 0.03 60);
+  --scene-muted: oklch(0.92 0.03 60);
   --scene-accent: oklch(0.88 0.12 75);
 }
 
