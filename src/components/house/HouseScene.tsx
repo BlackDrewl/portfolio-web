@@ -6,6 +6,7 @@ import { CameraRig } from "./CameraRig";
 import { HouseShell } from "./HouseShell";
 import { Lighting } from "./Lighting";
 import { Rooms } from "./Rooms";
+import { useOnScreen } from "./useOnScreen";
 import { OFFSET, VIEWS, type ViewId } from "./views";
 import { ZOOM, zoomBy } from "./zoom";
 
@@ -15,15 +16,20 @@ export function HouseScene() {
   // A ref, not state: the camera reads it every frame, so changing it needn't re-render anything.
   const zoom = useRef<number>(view.startZoom);
 
+  const stage = useRef<HTMLDivElement>(null);
+  const onScreen = useOnScreen(stage);
+
   return (
     <div className="flex h-full flex-col gap-3">
-      <div className="relative min-h-0 flex-1">
+      <div ref={stage} className="relative min-h-0 flex-1">
         <div className="absolute inset-0">
           {/* Capped at 2x: past that, extra pixels cost GPU time without looking any sharper.
               touch-pan-y leaves vertical swipes to the browser so phones still scroll past; sideways ones turn the house. */}
           <Canvas
             aria-hidden
             dpr={[1, 2]}
+            // Drawing 60 times a second while someone reads the page below only drains their battery.
+            frameloop={onScreen ? "always" : "never"}
             camera={{ fov: 35 }}
             className="cursor-grab touch-pan-y active:cursor-grabbing"
           >
