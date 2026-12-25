@@ -20,7 +20,7 @@ export const roles: Role[] = [
   {
     title: "Full-stack developer",
     org: "Design Synergies",
-    period: "Oct 2026 – present",
+    period: "Oct – Dec 2026",
     line: "The website for Rhema Chapel Lekki.",
   },
   {
