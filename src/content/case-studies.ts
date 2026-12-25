@@ -50,7 +50,7 @@ return month === 12
       },
     ],
     open: [
-      "Members can't send in their own birthdays and photos yet. The form and the approval step are written, but they aren't connected to a Supabase project, so the birthday list is kept by hand.",
+      "Members can't send in their own birthdays and photos yet. The form and the approval step are written and there's a Supabase project for them, but nothing has been moved into it and the site isn't switched over, so the birthday list is kept by hand.",
     ],
   },
   {
