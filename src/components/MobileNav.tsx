@@ -15,7 +15,7 @@ export function MobileNav() {
         aria-label="Open menu"
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
-        className="-ml-2 flex size-9 items-center justify-center rounded-lg text-muted hover:text-foreground md:hidden"
+        className="press -ml-3 flex size-11 items-center justify-center rounded-lg text-muted hover:text-foreground md:hidden"
       >
         <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
@@ -27,7 +27,7 @@ export function MobileNav() {
         aria-label="Menu"
         // Clicks on the backdrop land on the <dialog> itself, not its children.
         onClick={(e) => e.target === e.currentTarget && close()}
-        className="m-0 h-dvh max-h-none w-72 max-w-[80vw] border-r border-border bg-background p-0 text-foreground transition-transform duration-200 backdrop:bg-black/40 starting:open:-translate-x-full motion-reduce:transition-none"
+        className="m-0 h-dvh max-h-none w-72 max-w-[80vw] border-r border-border bg-background p-0 text-foreground -translate-x-full transition-[translate,display,overlay] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] transition-discrete backdrop:bg-black/40 backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:duration-200 backdrop:transition-discrete open:translate-x-0 open:duration-300 open:backdrop:opacity-100 starting:open:-translate-x-full starting:open:backdrop:opacity-0 motion-reduce:transition-none motion-reduce:backdrop:transition-none"
       >
         <div className="flex h-full flex-col gap-8 px-4 py-6">
           <div className="flex items-center justify-between">
@@ -38,7 +38,7 @@ export function MobileNav() {
               type="button"
               aria-label="Close menu"
               onClick={close}
-              className="flex size-9 items-center justify-center rounded-lg text-muted hover:text-foreground"
+              className="press flex size-11 items-center justify-center rounded-lg text-muted hover:text-foreground"
             >
               <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />

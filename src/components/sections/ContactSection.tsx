@@ -18,10 +18,10 @@ export function ContactSection() {
             <a
               href={href}
               {...(href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
-              className="flex items-baseline justify-between gap-4 py-4 transition-colors hover:text-accent"
+              className="grid gap-1 py-5 transition-colors hover:text-accent sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-6"
             >
-              <span className="font-mono text-sm text-muted">{label}</span>
-              <span className="text-lg">{value}</span>
+              <span className="text-sm text-muted">{label}</span>
+              <span className="text-xl font-medium break-words sm:text-2xl">{value}</span>
             </a>
           </li>
         ))}

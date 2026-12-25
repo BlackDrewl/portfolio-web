@@ -12,7 +12,7 @@ const sections = [
 
 type SectionId = (typeof sections)[number]["id"];
 
-const base = "rounded-lg px-3 py-2 text-sm transition-colors";
+const base = "press rounded-lg px-3 py-2 text-sm max-md:py-3 max-md:text-base";
 
 // Current = the last section whose top has passed 40% down the screen.
 // The bottom-of-page check covers Contact, which is too short to ever reach that line.
