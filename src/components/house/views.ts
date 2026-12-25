@@ -28,8 +28,9 @@ function roomBox({ x, z, width, depth }: Room): Box {
 /**
  * `pitch` is the angle above the ground the camera swings to on arriving; dragging changes it after.
  * `startZoom` is the zoom it arrives with, where 1 fits the box from every side (see zoom.ts).
+ * `faceOn` also swings round to the front, for things whose front is the point.
  */
-export type View = { id: string; label: string; box: Box; pitch: number; startZoom: number };
+export type View = { box: Box; pitch: number; startZoom: number; faceOn?: boolean };
 
 // Rooms are looked into from higher up, so the near wall hides less of them.
 const ROOM_PITCH = 62 * DEG;
@@ -55,7 +56,36 @@ export const VIEWS = [
     box: shifted([MAILBOX.x - 0.9, -slab, MAILBOX.z - 0.4], [MAILBOX.x + 0.9, wallHeight, MAILBOX.z + 0.4]),
     pitch: 35 * DEG,
     startZoom: 1,
+    faceOn: true,
   },
-] as const satisfies readonly View[];
+] as const satisfies readonly (View & { id: string; label: string })[];
 
-export type ViewId = (typeof VIEWS)[number]["id"];
+const kitchen = {
+  left: ROOMS.kitchen.x - ROOMS.kitchen.width / 2,
+  right: ROOMS.kitchen.x + ROOMS.kitchen.width / 2,
+  back: ROOMS.kitchen.z - ROOMS.kitchen.depth / 2,
+};
+// Steep enough to see over the wall between the kitchen and the living room.
+const CLOSE_PITCH = 45 * DEG;
+
+/** Closer looks at single things, reached by using them rather than from the row of buttons. */
+const CLOSE_UPS = {
+  fridge: {
+    box: shifted([kitchen.left - 0.1, 0, kitchen.back + 0.3], [kitchen.left + 0.7, 1.2, kitchen.back + 0.6]),
+    pitch: CLOSE_PITCH,
+    startZoom: 1,
+    faceOn: true,
+  },
+  counter: {
+    box: shifted([kitchen.right - 1.05, 0.5, kitchen.back + 0.1], [kitchen.right, 0.9, kitchen.back + 0.5]),
+    pitch: CLOSE_PITCH,
+    startZoom: 0.8,
+    faceOn: true,
+  },
+} satisfies Record<string, View>;
+
+export type ViewId = (typeof VIEWS)[number]["id"] | keyof typeof CLOSE_UPS;
+
+export function viewOf(id: ViewId): View {
+  return id in CLOSE_UPS ? CLOSE_UPS[id as keyof typeof CLOSE_UPS] : (VIEWS.find((view) => view.id === id) ?? VIEWS[0]);
+}

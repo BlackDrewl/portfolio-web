@@ -28,7 +28,8 @@ export function HouseShell() {
   const pathLength = yard.front;
 
   return (
-    <group>
+    // Taking part in pointer events makes the walls solid: a click on one can't reach something in the room behind it.
+    <group onClick={(event) => event.stopPropagation()} onPointerOver={(event) => event.stopPropagation()}>
       <Block
         size={[width + 2 * yard.margin, yard.thickness, depth + yard.margin + yard.front]}
         position={[0, -slab - yard.thickness / 2, (yard.front - yard.margin) / 2]}
