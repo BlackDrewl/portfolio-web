@@ -33,7 +33,7 @@ export const roles: Role[] = [
     title: "Full-stack developer (intern)",
     org: "Design Synergies",
     period: "Jan – Mar 2025",
-    line: "Shipped 4 websites end to end, including a Paystack integration with Java backend services. Also built the Rhema Chapel Lekki and T&T Music Academy sites.",
+    line: "Shipped 4 websites end to end, including a Paystack integration with Java backend services. Also built the T&T Music Academy site.",
   },
 ];
 

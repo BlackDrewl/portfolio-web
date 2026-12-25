@@ -38,7 +38,7 @@ export const projects: Project[] = [
   {
     slug: "rhema-chapel",
     name: "Rhema Chapel Lekki",
-    role: "Design Synergies",
+    role: "Freelance",
     period: "2026",
     status: "live",
     summary: "The church's website: sermons, events, ministries, media and giving.",
