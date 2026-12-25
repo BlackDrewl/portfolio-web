@@ -16,7 +16,7 @@ export function WorkSection() {
     <Section
       id="work"
       title="Work"
-      intro="Banking tools I'm building now, sites I've shipped for real clients, and something I'm building from scratch."
+      intro="Banking tools I'm building now, sites I've built for clients, and something I'm building from scratch."
     >
       {groups.map(({ status, title }) => (
         <div key={status} className="flex flex-col gap-4">
