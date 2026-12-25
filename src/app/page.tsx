@@ -12,7 +12,7 @@ export default function Home() {
       <section
         id="home"
         aria-label="Welcome"
-        className="relative flex min-h-[calc(100dvh-3rem)] scroll-mt-12 flex-col bg-linear-to-b from-sky-a to-sky-b px-4 py-10 text-scene-fg sm:px-6 md:min-h-dvh md:scroll-mt-0"
+        className="relative flex min-h-[calc(100svh-3rem)] scroll-mt-12 flex-col bg-linear-to-b from-sky-a to-sky-b px-4 py-10 text-scene-fg [--focus:var(--scene-fg)] sm:px-6 md:min-h-svh md:scroll-mt-0"
       >
         <div className="flex flex-col gap-3">
           <p className="font-mono text-sm text-scene-accent">Lagos, Nigeria</p>

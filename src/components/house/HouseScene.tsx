@@ -48,7 +48,7 @@ export function HouseScene() {
               type="button"
               aria-label={label}
               onClick={() => zoomBy(zoom, factor)}
-              className="size-9 rounded-full border border-scene-muted/40 bg-sky-a/70 font-mono text-lg text-scene-fg backdrop-blur-sm transition-colors hover:border-scene-accent"
+              className="press size-9 rounded-full border border-scene-muted/40 bg-sky-a/70 font-mono text-lg text-scene-fg backdrop-blur-sm hover:border-scene-accent pointer-coarse:size-11"
             >
               {sign}
             </button>
@@ -66,7 +66,7 @@ export function HouseScene() {
               setViewId(id);
               zoom.current = startZoom;
             }}
-            className="rounded-full border border-scene-muted/40 px-3 py-1 font-mono text-sm text-scene-fg transition-colors hover:border-scene-accent aria-pressed:border-scene-accent aria-pressed:bg-scene-accent aria-pressed:text-sky-a"
+            className="press rounded-full border border-scene-muted/40 px-3 py-1 font-mono text-sm text-scene-fg pointer-coarse:min-h-11 pointer-coarse:px-4 hover:border-scene-accent aria-pressed:border-scene-accent aria-pressed:bg-scene-accent aria-pressed:text-sky-a"
           >
             {label}
           </button>

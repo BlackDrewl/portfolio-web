@@ -51,7 +51,7 @@ function ProjectCard({ project }: { project: Project }) {
             href={url}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 w-fit text-sm text-accent underline underline-offset-4"
+            className="mt-2 w-fit text-sm text-accent pointer-coarse:py-3 underline underline-offset-4"
           >
             {new URL(url).hostname} ↗
           </a>

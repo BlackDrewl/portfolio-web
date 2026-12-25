@@ -43,7 +43,7 @@ export function SidebarToggle() {
       aria-expanded={open}
       aria-controls="site-sidebar"
       onClick={() => setOpen(!open)}
-      className="hidden size-9 shrink-0 items-center justify-center rounded-lg text-muted hover:text-foreground md:flex"
+      className="press hidden size-9 shrink-0 items-center justify-center rounded-lg text-muted hover:text-foreground md:flex"
     >
       <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
         <rect x="3" y="4" width="18" height="16" rx="2" />

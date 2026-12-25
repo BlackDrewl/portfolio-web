@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteSidebar } from "@/components/SiteSidebar";
@@ -37,6 +37,14 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
+};
+
+// Tints the phone browser's own bar to match the page. Hex because older browsers ignore oklch here.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7fbfe" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0e11" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

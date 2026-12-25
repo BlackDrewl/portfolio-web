@@ -19,12 +19,13 @@ export function TimePicker() {
     <label className="flex w-fit items-center gap-2 font-mono text-sm text-scene-muted">
       Time
       <select
+        // 16px on touch: iPhones zoom the page when a smaller field is opened.
         value={current}
         onChange={(e) => {
           const time = e.target.value;
           router.replace(time ? `${pathname}?time=${time}` : pathname, { scroll: false });
         }}
-        className="rounded-full border border-scene-muted/40 bg-transparent px-3 py-1 text-scene-fg"
+        className="rounded-full border border-scene-muted/40 bg-transparent px-3 py-1 text-scene-fg pointer-coarse:min-h-11 pointer-coarse:text-base"
       >
         {options.map(({ value, label }) => (
           // The open list is drawn by the OS on interface colours, so options can't inherit scene text.

@@ -27,7 +27,7 @@ export function SiteSidebar() {
         <a
           href="/cv.pdf"
           download="Dahunsi-Oluwadabira-CV.pdf"
-          className="ml-auto rounded-full bg-accent px-3 py-1.5 text-center text-sm font-medium text-background transition-opacity hover:opacity-90 md:mt-auto md:ml-0 md:py-2 md:sidebar-closed:hidden"
+          className="press ml-auto rounded-full bg-accent px-4 py-2.5 text-center text-sm leading-6 font-medium text-background hover:opacity-90 md:mt-auto md:ml-0 md:py-2 md:leading-5 md:sidebar-closed:hidden"
         >
           Download CV
         </a>
@@ -37,7 +37,7 @@ export function SiteSidebar() {
           download="Dahunsi-Oluwadabira-CV.pdf"
           aria-label="Download CV"
           title="Download CV"
-          className="mt-auto hidden size-9 items-center justify-center rounded-full bg-accent text-background transition-opacity hover:opacity-90 md:sidebar-closed:flex"
+          className="press mt-auto hidden size-9 items-center justify-center rounded-full bg-accent text-background hover:opacity-90 md:sidebar-closed:flex"
         >
           <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" strokeLinecap="round" strokeLinejoin="round" />
