@@ -86,8 +86,8 @@ return \`\${body}-\${sign(body, secretKey)}\`;`,
       },
     ],
     open: [
-      "Checkout is in Flutterwave's test mode, so no real money moves yet.",
-      "Signed references prove what an order should cost, but they don't keep a list of orders. Once real sales start, the shop will need a database and Flutterwave's webhook, so a payment still counts if the buyer closes the page too early.",
+      "It's a demo shop, so checkout stays in Flutterwave's test mode and no real money moves.",
+      "Signed references prove what an order should cost, but they don't keep a list of orders. A shop with real sales would need a database and Flutterwave's webhook, so a payment still counts if the buyer closes the page too early.",
     ],
   },
   {
