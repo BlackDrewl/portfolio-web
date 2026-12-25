@@ -73,6 +73,18 @@ describe("views", () => {
     }
   });
 
+  it("opens the whole house closer than its fit, and everything else at its fit", () => {
+    expect(house.startZoom).toBeLessThan(1);
+    for (const part of parts) expect(part.startZoom).toBe(1);
+  });
+
+  it("starts every view inside the zoom limits", () => {
+    for (const { startZoom } of VIEWS) {
+      expect(startZoom).toBeGreaterThan(ZOOM.min);
+      expect(startZoom).toBeLessThan(ZOOM.max);
+    }
+  });
+
   it("gives every view a unique id", () => {
     expect(new Set(VIEWS.map(({ id }) => id)).size).toBe(VIEWS.length);
   });

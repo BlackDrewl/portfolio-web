@@ -13,7 +13,7 @@ export function HouseScene() {
   const [viewId, setViewId] = useState<ViewId>("house");
   const view = VIEWS.find(({ id }) => id === viewId) ?? VIEWS[0];
   // A ref, not state: the camera reads it every frame, so changing it needn't re-render anything.
-  const zoom = useRef(1);
+  const zoom = useRef<number>(view.startZoom);
 
   return (
     <div className="flex h-full flex-col gap-3">
@@ -57,14 +57,14 @@ export function HouseScene() {
       </div>
 
       <nav aria-label="Go to a part of the house" className="flex flex-wrap gap-2">
-        {VIEWS.map(({ id, label }) => (
+        {VIEWS.map(({ id, label, startZoom }) => (
           <button
             key={id}
             type="button"
             aria-pressed={id === viewId}
             onClick={() => {
               setViewId(id);
-              zoom.current = 1;
+              zoom.current = startZoom;
             }}
             className="rounded-full border border-scene-muted/40 px-3 py-1 font-mono text-sm text-scene-fg transition-colors hover:border-scene-accent aria-pressed:border-scene-accent aria-pressed:bg-scene-accent aria-pressed:text-sky-a"
           >
