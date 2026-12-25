@@ -50,7 +50,7 @@ return month === 12
       },
     ],
     open: [
-      "Members will be able to send in their birthday and a photo, with each one approved by the church before it shows. The form and the database code are written, but the church's Supabase project isn't connected yet, so the list is kept by hand for now.",
+      "Members can't send in their own birthdays and photos yet. The form and the approval step are written, but they aren't connected to a Supabase project, so the birthday list is kept by hand.",
     ],
   },
   {
