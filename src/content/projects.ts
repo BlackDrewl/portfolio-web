@@ -24,7 +24,7 @@ export const projects: Project[] = [
   {
     slug: "accion",
     name: "Accion Microfinance Bank",
-    role: "Full-stack developer",
+    role: "Full-stack developer (intern)",
     period: "Jun 2026 – Jan 2027",
     status: "current",
     summary: "Internal tools for the bank's staff. No public links: these run inside the bank.",
@@ -54,7 +54,7 @@ export const projects: Project[] = [
   {
     slug: "tt-music-academy",
     name: "T&T Music Academy",
-    role: "Full-stack developer, Design Synergies",
+    role: "Full-stack developer (intern), Design Synergies",
     period: "Feb 2025",
     status: "live",
     summary: "A multi-page site for a Lagos music academy: classes, a resource shop and a page for its Zgold children's ministry.",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
   {
     slug: "design-synergies",
     name: "Design Synergies",
-    role: "Full-stack developer",
+    role: "Full-stack developer (intern)",
     period: "Jan – Mar 2025",
     status: "live",
     summary: "The company's website, on its own domain, built alongside three other client sites while I worked there.",
