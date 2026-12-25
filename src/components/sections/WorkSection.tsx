@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { caseStudyFor } from "@/content/case-studies";
 import { projects, type Project, type ProjectStatus } from "@/content/projects";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Section } from "@/components/sections/Section";
@@ -34,7 +36,7 @@ export function WorkSection() {
 }
 
 function ProjectCard({ project }: { project: Project }) {
-  const { name, role, period, summary, highlights, stack, url, preview } = project;
+  const { slug, name, role, period, summary, highlights, stack, url, preview } = project;
 
   return (
     <li
@@ -86,6 +88,14 @@ function ProjectCard({ project }: { project: Project }) {
             </li>
           ))}
         </ul>
+        {caseStudyFor(slug) && (
+          <Link
+            href={`/work/${slug}`}
+            className="mt-2 w-fit font-medium text-accent underline underline-offset-4 pointer-coarse:py-3"
+          >
+            How I built {name}
+          </Link>
+        )}
       </div>
     </li>
   );
