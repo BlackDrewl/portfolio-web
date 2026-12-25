@@ -18,6 +18,12 @@ export const roles: Role[] = [
     line: "Internal Next.js tools for the bank's staff: a digital growth platform used by a team of 10+, and a credit check platform.",
   },
   {
+    title: "Full-stack developer",
+    org: "Design Synergies",
+    period: "Oct 2026 – present",
+    line: "The website for Rhema Chapel Lekki.",
+  },
+  {
     title: "Full-stack developer (intern)",
     org: "Yattir Consultancy",
     period: "Mar – Jun 2026",
